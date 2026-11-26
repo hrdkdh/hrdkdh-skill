@@ -8,6 +8,7 @@
 
 | Skill | 용도 | 호출 | 진입점 |
 |---|---|---|---|
+| write-korean | 독자와 글의 목적에 맞게 한국어 카피, 이메일, 안내문, 설명문, 산문을 쓰고 다듬는 스킬 | `$write-korean` | [SKILL.md](write-korean/SKILL.md) |
 | Simple Slide Design | 무채색·타이포그래피 중심의 간결하고 가독성 높은 발표자료 설계 및 리디자인 | `$simple-slide-design` | [SKILL.md](simple-slide-design/SKILL.md) |
 | posco-report-coach | 업무·경영진 보고서와 문서 이미지의 논리·구조·표현·디자인 검수, 개선 문안 및 시안 제시 | `$posco-report-coach` | [SKILL.md](posco-report-coach/SKILL.md) |
 | Make P-Cloud Docker Image | 사내 Windows/WSL 환경에서 P-Cloud용 Linux amd64 Docker 이미지 빌드·검증·TAR 반출 및 장애 진단 | `$make-pcloud-docker-image` | [SKILL.md](make-pcloud-docker-image/SKILL.md) |
@@ -19,6 +20,10 @@
 ```text
 hrdkdh-skill/
 |-- README.md
+|-- write-korean/
+|   |-- SKILL.md
+|   `-- references/
+|       `-- examples.md
 |-- simple-slide-design/
 |   |-- SKILL.md
 |   |-- agents/
@@ -82,6 +87,7 @@ description: What the skill does and when it should be used.
 필요한 스킬 폴더를 Codex 스킬 디렉터리로 복사합니다.
 
 ```powershell
+Copy-Item -Recurse .\write-korean "$env:USERPROFILE\.codex\skills\"
 Copy-Item -Recurse .\simple-slide-design "$env:USERPROFILE\.codex\skills\"
 Copy-Item -Recurse .\posco-report-coach "$env:USERPROFILE\.codex\skills\"
 Copy-Item -Recurse .\make-pcloud-docker-image "$env:USERPROFILE\.codex\skills\"
@@ -90,6 +96,7 @@ Copy-Item -Recurse .\make-pcloud-docker-image "$env:USERPROFILE\.codex\skills\"
 설치 후에는 다음과 같이 명시적으로 호출할 수 있습니다.
 
 ```text
+$write-korean 이 안내문을 처음 방문하는 손님이 한 번에 이해할 수 있게 다듬어 주세요.
 $simple-slide-design 이 발표자료를 간결하고 읽기 쉽게 다시 설계해 주세요.
 $posco-report-coach 첨부한 보고서를 검토하고 우선 수정사항, 근거 위치, 바로 쓸 개선 문안을 제시해 주세요.
 $make-pcloud-docker-image 현재 앱을 P-Cloud용 linux/amd64 TAR 이미지로 빌드하고 검증해 주세요.
