@@ -1,0 +1,4 @@
+interface:
+  display_name: "posco-paper-make"
+  short_description: "보고서 초안을 포스코 A4 가로 페이퍼형 HTML 슬라이드 보고서로 변환"
+  default_prompt: "$posco-paper-make 이 보고서 초안을 포스코 페이퍼 보고서 규격의 단일 HTML 슬라이드 보고서로 만들어 주세요."

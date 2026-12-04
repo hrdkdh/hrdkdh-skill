@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>’27년 OO그룹 실행운영계획</title>
+<style>
+  :root {
+    /* Canvas (A4 Landscape 27.52 x 19.05 cm @ 96dpi = 1040 x 720, ratio 1.444) */
+    --slide-w: 1040px;
+    --slide-h: 720px;
+    --deck-scale: 1;
+
+    /* POSCO Brand & Chrome */
+    --posco-ci: #09507c;
+    --posco-navy: #002060;
+    --posco-title-navy: #1a355e;
+    --posco-banner-l: #1876a4;
+    --posco-banner-m: #5eaed3;
+    --posco-banner-r: #eaf7fd;
+
+    /* Structural Blue Hierarchy */
+    --blue-deep: #145998;
+    --blue-primary: #2e75b6;
+    --blue-mid: #729bc1;
+    --blue-sky: #99bfe0;
+    --blue-badge: #159ed5;
+    --blue-line: #0070c0;
+    --blue-tint: #deebf7;
+    --blue-cell: #d0dde9;
+    --blue-pale: #f2f7fc;
+
+    /* Text & Emphasis */
+    --ink: #111111;
+    --ink-sub: #333333;
+    --ink-muted: #555555;
+    --text-accent: #0033cc;
+
+    /* Surfaces & Borders */
+    --white: #ffffff;
+    --surface-gray: #f2f2f2;
+    --surface-zebra: #f8fafc;
+    --surface-warm: #f3f6e2;
+    --border-main: #a6a6a6;
+    --border-light: #bfbfbf;
+    --border-rule: #b2b2b2;
+    --border-strong: #595959;
+    --desk-bg: #1e242b;
+
+    /* Small Status Badges (borderless circles only) */
+    --badge-new: #ed7d31;
+    --badge-rev: #70ad47;
+    --status-ok: #00b050;
+    --status-warn: #e6a800;
+    --status-risk: #d93025;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--desk-bg);
+    color: var(--ink);
+    font-family: 'Malgun Gothic', '맑은 고딕', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* =========================================================
+     VIEWER MODES: Slide Mode (default) vs Paper/Scroll Mode
+     ========================================================= */
+  .stage {
+    position: fixed;
+    inset: 0;
+    padding-bottom: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .deck {
+    position: relative;
+    width: var(--slide-w);
+    height: var(--slide-h);
+    transform: scale(var(--deck-scale));
+    transform-origin: center center;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: var(--slide-w);
+    height: var(--slide-h);
+    background: var(--white);
+    overflow: hidden;
+    display: none;
+  }
+
+  .slide.is-active {
+    display: block;
+  }
+
+  .slide-inner {
+    position: relative;
+    width: var(--slide-w);
+    height: var(--slide-h);
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  /* Paper / Continuous Scroll Mode */
+  body.mode-paper {
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: auto;
+    background: #dfe4ea;
+  }
+
+  body.mode-paper .stage {
+    position: static;
+    display: block;
+    padding: 24px 0 84px;
+    overflow: visible;
+  }
+
+  body.mode-paper .deck {
+    width: auto;
+    height: auto;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  body.mode-paper .slide {
+    position: relative;
+    display: block;
+    width: calc(var(--slide-w) * var(--paper-scale, 1));
+    height: calc(var(--slide-h) * var(--paper-scale, 1));
+    outline: 1px solid #c3cbd4;
+  }
+
+  body.mode-paper .slide-inner {
+    transform: scale(var(--paper-scale, 1));
+    transform-origin: top left;
+  }
+
+  /* =========================================================
+     L1. COVER SLIDE (POSCO Standard A4 Landscape Cover)
+     ========================================================= */
+  .slide--cover .slide-inner {
+    background: linear-gradient(40deg, #bbe4f8 0%, #ddf2fd 28%, #f4fafe 56%, #ffffff 82%);
+  }
+
+  .cover-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .cover-ci {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    z-index: 2;
+    text-align: right;
+    color: var(--posco-ci);
+    line-height: 1.15;
+  }
+
+  .cover-ci-brand {
+    display: block;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+  }
+
+  .cover-ci-org {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 2px;
+  }
+
+  .cover-title-wrap {
+    position: absolute;
+    top: 150px;
+    left: 48px;
+    right: 48px;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .cover-title {
+    margin: 0;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -0.03em;
+    color: var(--posco-title-navy);
+    word-break: keep-all;
+  }
+
+  .cover-subtitle {
+    margin: 10px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink-sub);
+  }
+
+  .cover-toc-wrap {
+    position: absolute;
+    top: 308px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    min-width: 310px;
+    max-width: 520px;
+    border-top: 2.5px solid var(--border-rule);
+    border-bottom: 2.5px solid var(--border-rule);
+    padding: 16px 18px;
+  }
+
+  .cover-toc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  .cover-toc li {
+    margin: 0;
+    line-height: 1.62;
+  }
+
+  .cover-toc a {
+    display: inline;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: color 0.12s ease;
+  }
+
+  .cover-toc a:hover,
+  .cover-toc a:focus-visible {
+    color: var(--posco-banner-l);
+    outline: none;
+    text-decoration: underline;
+  }
+
+  .cover-toc li.toc-appendix {
+    margin-top: 8px;
+    line-height: 1.48;
+  }
+
+  .cover-toc li.toc-appendix a {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-sub);
+  }
+
+  .cover-toc .toc-tag {
+    flex-shrink: 0;
+  }
+
+  .cover-meta {
+    position: absolute;
+    bottom: 72px;
+    left: 48px;
+    right: 48px;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .cover-date {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cover-dept {
+    margin: 6px 0 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* =========================================================
+     MASTER BODY CHROME: Header Banner (72px) + Body + Footer
+     ========================================================= */
+  .posco-header {
+    position: relative;
+    width: 100%;
+    height: 72px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: linear-gradient(90deg, #146d9b 0%, #1d7aa8 52%, #5daed3 76%, #c3e7fa 88%, #eaf7fd 100%);
+  }
+
+  .posco-header-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .posco-header h1 {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    max-width: 785px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .return-btn {
+    position: relative;
+    z-index: 2;
+    border: 1px solid var(--posco-ci);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--posco-ci);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+
+  .return-btn:hover,
+  .return-btn:focus-visible {
+    background: var(--posco-ci);
+    color: var(--white);
+    outline: none;
+  }
+
+  .slide-body {
+    position: absolute;
+    top: 84px;
+    left: 22px;
+    right: 22px;
+    bottom: 34px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .posco-footer {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 6px;
+    height: 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    pointer-events: none;
+  }
+
+  .footnote {
+    font-size: 12.5px;
+    line-height: 1.25;
+    color: var(--ink-muted);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .page-num {
+    flex-shrink: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    font-variant-numeric: tabular-nums;
+    margin-left: auto;
+  }
+
+  /* =========================================================
+     INLINE TYPOGRAPHY HELPERS
+     ========================================================= */
+  .accent {
+    color: var(--text-accent);
+    font-weight: 700;
+  }
+
+  .navy {
+    color: var(--posco-navy);
+    font-weight: 700;
+  }
+
+  .term {
+    font-weight: 700;
+  }
+
+  .muted {
+    color: var(--ink-muted);
+    font-size: 0.9em;
+  }
+
+  .arrow-note {
+    font-weight: 700;
+    color: var(--posco-navy);
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ctr {
+    text-align: center;
+  }
+
+  /* =========================================================
+     SHARED SECTION HEADINGS & BARS (Strictly border-radius: 0)
+     ========================================================= */
+  .sub-badge-bar {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    background: linear-gradient(90deg, #ddeaf6 0%, #edf4fa 52%, #ffffff 100%);
+    margin-bottom: 6px;
+  }
+
+  .sub-badge-num {
+    width: 32px;
+    height: 32px;
+    background: #558ed5;
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sub-badge-title {
+    padding-left: 10px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .sec-heading {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sec-heading-text::before {
+    content: "❑ ";
+    color: var(--posco-banner-l);
+    font-weight: 700;
+  }
+
+  .table-unit {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  /* Strategy Top Header Bar (L4) */
+  .strategy-bar {
+    display: flex;
+    align-items: stretch;
+    min-height: 38px;
+    flex-shrink: 0;
+  }
+
+  .strategy-num {
+    width: 44px;
+    background: var(--blue-primary);
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .strategy-title {
+    flex: 1;
+    background: var(--surface-gray);
+    padding: 7px 14px;
+    font-size: 18.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .strategy-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .strategy-kpi-note {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    white-space: nowrap;
+  }
+
+  .jump-btn {
+    border: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .jump-btn:hover,
+  .jump-btn:focus-visible {
+    background: var(--blue-primary);
+    border-color: var(--blue-primary);
+    color: var(--white);
+    outline: none;
+  }
+
+  /* =========================================================
+     L2. EXECUTIVE REVIEW (Achievements & Reflections)
+     ========================================================= */
+  .point-block {
+    margin-bottom: 8px;
+  }
+
+  .point-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .point-lead {
+    margin: 0 0 3px;
+    font-size: 17.5px;
+    font-weight: 700;
+    line-height: 1.36;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .point-lead::before {
+    content: "■ ";
+    color: var(--posco-banner-l);
+    font-size: 0.8em;
+    vertical-align: 1px;
+  }
+
+  .detail-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 16px;
+  }
+
+  .detail-list li {
+    position: relative;
+    padding-left: 12px;
+    font-size: 15.5px;
+    line-height: 1.44;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .detail-list li::before {
+    content: "-";
+    position: absolute;
+    left: 0;
+    color: var(--ink-sub);
+    font-weight: 700;
+  }
+
+  .ref-line {
+    margin: 4px 0 0;
+    font-size: 14.5px;
+    line-height: 1.38;
+    color: var(--ink-sub);
+  }
+
+  .reflection-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .reflection-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.44;
+    letter-spacing: -0.02em;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+
+  .reflection-list li::before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 11px;
+    color: var(--blue-primary);
+  }
+
+  /* =========================================================
+     L3. STRATEGY OVERVIEW (Vision -> Drivers -> Pillars)
+     ========================================================= */
+  .vision-banner {
+    background: var(--blue-tint);
+    padding: 11px 18px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+    color: var(--posco-navy);
+    flex-shrink: 0;
+  }
+
+  .driver-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 6px;
+  }
+
+  .driver-box {
+    position: relative;
+    border: 1px solid var(--border-light);
+    border-radius: 0;
+    background: var(--white);
+    padding: 20px 12px 10px;
+  }
+
+  .driver-tab {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--blue-deep);
+    color: var(--white);
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 3px 22px;
+    white-space: nowrap;
+  }
+
+  .driver-row {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 10px;
+    align-items: stretch;
+    padding: 6px 0;
+  }
+
+  .driver-row + .driver-row {
+    border-top: 1px dashed var(--border-light);
+  }
+
+  .driver-label {
+    background: var(--blue-mid);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 4px;
+    line-height: 1.25;
+  }
+
+  .driver-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .driver-list li {
+    position: relative;
+    padding-left: 11px;
+    font-size: 14px;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+
+  .driver-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--blue-deep);
+    font-weight: 700;
+  }
+
+  .down-bridge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .down-bridge-label {
+    position: relative;
+    z-index: 2;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: -3px;
+  }
+
+  .pillar-panel {
+    background: var(--blue-pale);
+    border: 1px solid #c5d6e8;
+    border-radius: 0;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pillar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+
+  .circle-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--blue-badge);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* =========================================================
+     L4. STRATEGY DETAIL BLOCKS (Label Rows, 2-Col, Process, Dashed)
+     ========================================================= */
+  .axis-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .axis-lead {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 700;
+    line-height: 1.34;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .axis-lead::before {
+    content: "■ ";
+    color: var(--posco-banner-l);
+    font-size: 0.78em;
+    vertical-align: 1px;
+  }
+
+  /* Label + Content Rows Box */
+  .label-box {
+    border: 1px solid var(--border-light);
+    border-radius: 0;
+    background: var(--white);
+    padding: 6px 12px;
+  }
+
+  .label-row {
+    display: grid;
+    grid-template-columns: 124px 1fr;
+    gap: 12px;
+    align-items: stretch;
+    padding: 5px 0;
+  }
+
+  .label-row + .label-row {
+    border-top: 1px dashed var(--border-light);
+  }
+
+  .label-tag {
+    background: var(--blue-tint);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 8px;
+    line-height: 1.25;
+  }
+
+  .label-tag--mid {
+    background: var(--blue-mid);
+    color: var(--white);
+  }
+
+  .label-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  /* 2-Column Comparison Cards */
+  .compare-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .compare-card {
+    border: 1px solid var(--border-light);
+    border-radius: 0;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .compare-card-head {
+    background: var(--surface-gray);
+    border-bottom: 1px solid var(--border-light);
+    padding: 6px 10px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    position: relative;
+  }
+
+  .compare-card-head--blue {
+    background: var(--blue-tint);
+  }
+
+  .compare-card-body {
+    padding: 8px 12px;
+    font-size: 14.5px;
+    line-height: 1.44;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Horizontal Process Flow (3~4 Steps) */
+  .process-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .step-box {
+    flex: 1;
+    border: 1px solid var(--border-main);
+    border-radius: 0;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-head {
+    background: var(--blue-tint);
+    border-bottom: 1px solid var(--border-light);
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .step-head--s2 { background: #bdd7ee; }
+  .step-head--s3 { background: #9bc1e3; }
+
+  .step-body {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 14.5px;
+    line-height: 1.42;
+  }
+
+  .step-foot {
+    background: var(--blue-pale);
+    border-top: 1px solid var(--border-light);
+    padding: 5px 8px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--posco-navy);
+  }
+
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    flex-shrink: 0;
+    color: var(--blue-mid);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* Dashed Supplemental Box */
+  .dashed-box {
+    position: relative;
+    border: 1.5px dashed var(--border-main);
+    border-radius: 0;
+    padding: 18px 14px 10px;
+    margin-top: 10px;
+  }
+
+  .dashed-tab {
+    position: absolute;
+    top: -12px;
+    left: 14px;
+    background: var(--surface-gray);
+    padding: 2px 12px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* =========================================================
+     L5. EVOLUTION / AS-IS -> TO-BE FLOW
+     ========================================================= */
+  .evo-flow {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr 24px 1.25fr;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .evo-box {
+    border: 1px solid var(--border-light);
+    border-radius: 0;
+    background: var(--white);
+    padding: 8px 10px;
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .evo-badge {
+    width: 68px;
+    background: var(--blue-deep);
+    color: var(--white);
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-shrink: 0;
+    padding: 4px;
+  }
+
+  .evo-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--border-main);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     L6. ARCHITECTURE / PORTFOLIO MATRIX
+     ========================================================= */
+  .foundation-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #dbe6f2;
+    padding: 6px 12px;
+  }
+
+  .foundation-title {
+    background: var(--blue-deep);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 12px;
+    flex-shrink: 0;
+  }
+
+  .foundation-chip {
+    background: var(--white);
+    color: #2f5597;
+    border: 1px solid #b4c7e7;
+    border-radius: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .foundation-arrow-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--posco-ci);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .matrix-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .legend-swatch {
+    display: inline-block;
+    padding: 2px 10px;
+  }
+
+  .matrix-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    border: 1px solid var(--border-light);
+    border-radius: 0;
+    padding: 12px;
+  }
+
+  .matrix-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .matrix-col-head {
+    background: var(--surface-gray);
+    padding: 8px 6px;
+    text-align: center;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .matrix-col-head small {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .matrix-cell {
+    position: relative;
+    background: var(--blue-cell);
+    color: var(--ink);
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.32;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .matrix-cell--dark {
+    background: #759dc2;
+    color: var(--white);
+  }
+
+  .matrix-cell small {
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 2px;
+    opacity: 0.9;
+  }
+
+  .tag-new, .tag-rev {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tag-new { background: var(--badge-new); }
+  .tag-rev { background: var(--badge-rev); }
+
+  /* =========================================================
+     L7 & L8. POSCO DATA TABLE & QUARTERLY GANTT TABLE
+     ========================================================= */
+  .posco-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 2px solid var(--blue-primary);
+    border-bottom: 1.5px solid var(--border-strong);
+    font-size: 14px;
+    line-height: 1.34;
+    table-layout: fixed;
+  }
+
+  .posco-table th,
+  .posco-table td {
+    border: 1px solid var(--border-main);
+    padding: 5px 7px;
+    vertical-align: middle;
+    word-break: keep-all;
+  }
+
+  .posco-table thead th {
+    background: var(--blue-tint);
+    color: var(--ink);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .posco-table--gray thead th {
+    background: var(--surface-gray);
+  }
+
+  .posco-table--navy thead th {
+    background: var(--posco-navy);
+    color: var(--white);
+    border-color: #46608a;
+  }
+
+  .posco-table td.col-group {
+    background: var(--surface-gray);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .posco-table td.col-group--blue {
+    background: var(--blue-pale);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .posco-table tr.row-total td {
+    background: var(--blue-tint);
+    font-weight: 700;
+  }
+
+  .posco-table--dense {
+    font-size: 13px;
+    line-height: 1.28;
+  }
+
+  .posco-table--dense th,
+  .posco-table--dense td {
+    padding: 4px 6px;
+  }
+
+  /* Gantt Bars inside Table */
+  .gantt-cell {
+    padding: 0 !important;
+    position: relative;
+    height: 28px;
+  }
+
+  .gantt-bar-dev {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 7px;
+    background: var(--blue-primary);
+  }
+
+  .gantt-bar-run {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 2px;
+    background: var(--blue-line);
+  }
+
+  .gantt-bar-run::before,
+  .gantt-bar-run::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 2px;
+    height: 8px;
+    background: var(--blue-line);
+  }
+
+  .gantt-bar-run::before { left: 0; }
+  .gantt-bar-run::after { right: 0; }
+
+  .gantt-lbl {
+    position: absolute;
+    top: 2px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--posco-navy);
+    white-space: nowrap;
+  }
+
+  /* =========================================================
+     L9. KPI SPLIT + 2x2 PROGRESS GRID / MISSION & R&R
+     ========================================================= */
+  .kpi-grid-2x2 {
+    position: relative;
+    border: 1px solid var(--border-light);
+    border-radius: 0;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+  }
+
+  .kpi-grid-2x2::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 50%;
+    border-left: 1px dashed var(--border-light);
+  }
+
+  .kpi-cell-head {
+    background: var(--surface-warm);
+    padding: 5px 10px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+
+  .kpi-cell-head--blue {
+    background: var(--blue-tint);
+  }
+
+  /* =========================================================
+     VIEWER TOOLBAR & OVERVIEW MODAL (Hidden on Print)
+     ========================================================= */
+  .compare-card-head .tag-new,
+  .compare-card-head .tag-rev {
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+  }
+
+  .toolbar {
+    position: fixed;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(20, 28, 38, 0.92);
+    color: #ffffff;
+    padding: 4px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0;
+    opacity: 0.72;
+    transition: opacity 0.18s ease;
+  }
+
+  .toolbar:hover,
+  .toolbar:focus-within,
+  body.mode-paper .toolbar {
+    opacity: 0.96;
+  }
+
+  .toolbar button {
+    background: transparent;
+    color: #eef4fa;
+    border: 1px solid transparent;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .toolbar button:hover,
+  .toolbar button:focus-visible {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.35);
+    outline: none;
+  }
+
+  .toolbar .tb-sep {
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.22);
+    margin: 0 3px;
+  }
+
+  .toolbar .tb-counter {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    padding: 0 6px;
+    color: #b7d7ec;
+  }
+
+  .overview-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(15, 22, 30, 0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+  }
+
+  .overview-modal.is-open {
+    display: flex;
+  }
+
+  .overview-panel {
+    width: min(860px, 100%);
+    max-height: 84vh;
+    overflow-y: auto;
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    border-radius: 0;
+    padding: 18px 20px;
+  }
+
+  .overview-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--posco-banner-l);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .overview-top h2 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--posco-navy);
+  }
+
+  .overview-close {
+    border: 1px solid var(--border-main);
+    border-radius: 0;
+    background: var(--white);
+    padding: 4px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .overview-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .overview-item {
+    border: 1px solid var(--border-light);
+    border-radius: 0;
+    background: var(--white);
+    padding: 9px 12px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .overview-item:hover,
+  .overview-item.is-current {
+    background: var(--blue-pale);
+    border-color: var(--blue-primary);
+  }
+
+  .overview-idx {
+    min-width: 44px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--posco-banner-l);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .overview-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  /* =========================================================
+     A4 LANDSCAPE PRINT / PDF EXPORT (Exact 27.52 x 19.05 cm)
+     ========================================================= */
+  @page {
+    size: 1040px 720px;
+    margin: 0;
+  }
+
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body, body.mode-paper {
+      width: 1040px !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      overflow: visible !important;
+    }
+
+    .toolbar,
+    .overview-modal,
+    .jump-btn,
+    .return-btn {
+      display: none !important;
+    }
+
+    .stage,
+    body.mode-paper .stage {
+      position: static !important;
+      display: block !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: visible !important;
+    }
+
+    .deck,
+    body.mode-paper .deck {
+      position: static !important;
+      display: block !important;
+      transform: none !important;
+      width: 1040px !important;
+      height: auto !important;
+      gap: 0 !important;
+    }
+
+    .slide,
+    body.mode-paper .slide {
+      position: relative !important;
+      display: block !important;
+      width: 1040px !important;
+      height: 720px !important;
+      margin: 0 !important;
+      outline: none !important;
+      overflow: hidden !important;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+    }
+
+    .slide:last-child,
+    body.mode-paper .slide:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    .slide-inner,
+    body.mode-paper .slide-inner {
+      position: relative !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 1040px !important;
+      height: 720px !important;
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <main class="deck" id="deck" aria-label="포스코 페이퍼 슬라이드 보고서">
+
+    <!-- =====================================================
+         SLIDE 1: L1 표지 (Cover)
+         ===================================================== -->
+    <section class="slide slide--cover is-active" data-title="표지" data-kind="cover">
+      <div class="slide-inner">
+        <svg class="cover-bg" viewBox="0 0 1040 720" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Top-left POSCO sky ribbon -->
+          <polygon points="0,0 470,0 0,175" fill="#9cd6f4" opacity="0.72"/>
+          <polygon points="0,0 350,0 0,126" fill="#82c7ee" opacity="0.45"/>
+          <!-- Bottom-right POSCO layered diagonal ribbons -->
+          <polygon points="560,720 1040,405 1040,720" fill="#d8f0fc" opacity="0.88"/>
+          <polygon points="650,720 1040,498 1040,720" fill="#a2d7f2" opacity="0.90"/>
+          <polygon points="785,720 1040,560 1040,720" fill="#59acd3" opacity="0.92"/>
+          <polygon points="875,720 1040,586 1040,720" fill="#1775a5"/>
+          <!-- Subtle prism highlight -->
+          <polygon points="730,720 1040,498 1040,520 760,720" fill="#ffffff" opacity="0.42"/>
+        </svg>
+
+        <div class="cover-ci">
+          <span class="cover-ci-brand">posco</span>
+          <span class="cover-ci-org">OO본부 · OO그룹</span>
+        </div>
+
+        <div class="cover-title-wrap">
+          <h1 class="cover-title">’27년 OO그룹 실행운영계획</h1>
+        </div>
+
+        <nav class="cover-toc-wrap" aria-label="보고서 목차">
+          <ol class="cover-toc">
+            <li><a href="#slide-2" data-goto="2">Ⅰ. ’26년 주요성과</a></li>
+            <li><a href="#slide-3" data-goto="3">Ⅱ. ’27년 실행전략</a></li>
+            <li><a href="#slide-4" data-goto="4">Ⅲ. 전략별 주요내용</a></li>
+            <li class="toc-appendix"><a href="#slide-5" data-goto="5"><span class="toc-tag">[첨부]</span><span>’27년 추진 현황 및 KPI 실적</span></a></li>
+          </ol>
+        </nav>
+
+        <div class="cover-meta">
+          <p class="cover-date">’26.12.04</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SLIDE 2: L2 성과·성찰 2단 상하형
+         ===================================================== -->
+    <section class="slide" data-title="Ⅰ. ’26년 주요성과" data-kind="main">
+      <div class="slide-inner">
+        <header class="posco-header">
+          <svg class="posco-header-bg" viewBox="0 0 1040 72" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="790,0 858,0 916,72 848,72" fill="#ffffff" opacity="0.28"/>
+            <polygon points="852,0 904,0 962,72 910,72" fill="#e6f6fd" opacity="0.65"/>
+            <polygon points="904,0 1040,0 1040,72 962,72" fill="#eaf7fd"/>
+          </svg>
+          <h1>Ⅰ. ’26년 주요성과</h1>
+        </header>
+
+        <div class="slide-body" style="gap: 16px;">
+          <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px;">
+            <div class="sub-badge-bar">
+              <span class="sub-badge-num">1</span>
+              <span class="sub-badge-title">주요 성과</span>
+            </div>
+
+            <div class="point-block">
+              <p class="point-lead"><span class="accent">[핵심영역 1]</span> 주요 추진 결과를 변화와 기여 중심으로 한 줄 요약</p>
+              <ul class="detail-list">
+                <li><span class="term">『대표 프로그램 A』</span> 현장 적용 중심 개편으로 참여 인원 <strong>000명</strong> 확대 및 만족도 <strong>0.0점</strong> 달성</li>
+                <li><span class="term">『표준 프로세스 B』</span> 전사 확산으로 기존 대비 처리 소요시간 <strong>00%</strong> 단축</li>
+              </ul>
+            </div>
+
+            <div class="point-block">
+              <p class="point-lead"><span class="accent">[핵심영역 2]</span> 두 번째 핵심 성과 및 정량 근거 요약</p>
+              <ul class="detail-list">
+                <li>실무 과제 총 <strong>00건</strong> 수행 완료(현업 적용 <strong>00건</strong>, 적용률 <strong>00%</strong>)</li>
+                <li>유관 부서 공동 협의체 운영을 통한 공통 표준 가이드 수립</li>
+              </ul>
+            </div>
+
+            <div class="point-block">
+              <p class="point-lead"><span class="accent">[핵심영역 3]</span> 세 번째 핵심 성과 및 조직·운영 기반 강화 결과</p>
+              <ul class="detail-list">
+                <li>표준 콘텐츠 모듈 <strong>00종</strong> 정비 및 사내 확산 채널(온·오프라인) 체계화</li>
+              </ul>
+            </div>
+
+            <p class="ref-line">※ 참고: ’26년 11월 말 실적 기준(12월 예정 차수 포함)</p>
+          </div>
+
+          <div>
+            <div class="sub-badge-bar">
+              <span class="sub-badge-num">2</span>
+              <span class="sub-badge-title">성찰 &amp; 개선기회</span>
+            </div>
+            <ul class="reflection-list">
+              <li><span class="accent">수요 급증 영역의 운영 병목</span> 해소를 위해 온라인·모듈형 채널 다각화 필요</li>
+              <li><span class="accent">단발성 시범(PoC) 이후 현업 정착</span>으로 이어지는 후속 코칭·점검 체계 보강 필요</li>
+              <li><span class="accent">우수 산출물 공유·재사용</span>을 위한 표준 아카이브 구축 요구 확대</li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="posco-footer">
+          <p class="footnote">* PoC(Proof of Concept): 본 적용 전 실현 가능성을 검증하는 시범 과제</p>
+          <span class="page-num">1/3</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SLIDE 3: L3 전략 체계 총괄형
+         ===================================================== -->
+    <section class="slide" data-title="Ⅱ. ’27년 실행전략" data-kind="main">
+      <div class="slide-inner">
+        <header class="posco-header">
+          <svg class="posco-header-bg" viewBox="0 0 1040 72" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="790,0 858,0 916,72 848,72" fill="#ffffff" opacity="0.28"/>
+            <polygon points="852,0 904,0 962,72 910,72" fill="#e6f6fd" opacity="0.65"/>
+            <polygon points="904,0 1040,0 1040,72 962,72" fill="#eaf7fd"/>
+          </svg>
+          <h1>Ⅱ. ’27년 실행전략</h1>
+        </header>
+
+        <div class="slide-body">
+          <div class="vision-banner">
+            현장 중심 역량 고도화와 성과 자산화로, 조직의 일하는 방식 전환 가속
+          </div>
+
+          <div class="driver-grid">
+            <div class="driver-box">
+              <div class="driver-tab">대내외 환경변화</div>
+              <div class="driver-row">
+                <div class="driver-label">기술<br>트렌드</div>
+                <ul class="driver-list">
+                  <li>AI 도구 대중화로 실무자 직접 자동화·개선 확산</li>
+                  <li>단순 지식 습득보다 문제정의·설계 역량 중요성 증대</li>
+                </ul>
+              </div>
+              <div class="driver-row">
+                <div class="driver-label">경영<br>환경</div>
+                <ul class="driver-list">
+                  <li>핵심 사업 중심의 원가 절감 및 생산성 혁신 요구 강화</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="driver-box">
+              <div class="driver-tab">이해관계자 요구</div>
+              <div class="driver-row">
+                <div class="driver-label">VOC</div>
+                <ul class="driver-list">
+                  <li>직무별 실제 업무 사례 중심의 즉시 활용형 콘텐츠 요구</li>
+                  <li>교육 종료 후에도 활용 가능한 템플릿·사례 공유 요청</li>
+                </ul>
+              </div>
+              <div class="driver-row">
+                <div class="driver-label">VOB</div>
+                <ul class="driver-list">
+                  <li>기초 저변 확대와 현장 핵심 인재 육성의 동시 추진</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="down-bridge">
+            <svg width="360" height="36" viewBox="0 0 360 36" aria-hidden="true" style="position:absolute;">
+              <polygon points="10,0 350,0 180,34" fill="#d9e8f6"/>
+            </svg>
+            <span class="down-bridge-label">’27년 실행전략</span>
+          </div>
+
+          <div class="pillar-panel">
+            <div class="pillar-row">
+              <span class="circle-num">1</span>
+              <span><span class="accent">【전략 1: 저변 확대】</span> 온·오프라인 채널 다각화로 전 임직원 기본 활용 역량 내재화</span>
+            </div>
+            <div class="pillar-row">
+              <span class="circle-num">2</span>
+              <span><span class="accent">【전략 2: 전문가 양성】</span> 현장 도메인 전문성과 실과제 해결을 결합한 핵심 인재 육성</span>
+            </div>
+            <div class="pillar-row">
+              <span class="circle-num">3</span>
+              <span><span class="accent">【전략 3: 내부 역량 강화】</span> 우수 산출물 표준화·공유 체계 구축으로 지속 확산 기반 마련</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="posco-footer">
+          <p class="footnote">* VOC(Voice of Customer): 현업·학습자 요구 / VOB(Voice of Business): 경영진·사업부 요구</p>
+          <span class="page-num">2/3</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SLIDE 4: L4 전략 상세 복합형
+         ===================================================== -->
+    <section class="slide" data-title="Ⅲ. 전략별 주요내용" data-kind="main">
+      <div class="slide-inner">
+        <header class="posco-header">
+          <svg class="posco-header-bg" viewBox="0 0 1040 72" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="790,0 858,0 916,72 848,72" fill="#ffffff" opacity="0.28"/>
+            <polygon points="852,0 904,0 962,72 910,72" fill="#e6f6fd" opacity="0.65"/>
+            <polygon points="904,0 1040,0 1040,72 962,72" fill="#eaf7fd"/>
+          </svg>
+          <h1>Ⅲ. 전략별 주요내용</h1>
+        </header>
+
+        <div class="slide-body">
+          <div class="strategy-bar">
+            <div class="strategy-num">1</div>
+            <div class="strategy-title">
+              <span><span class="accent">【저변 확대】</span> 채널 다각화와 직무별 사례 중심으로 기초 활용 역량 확산</span>
+              <span class="strategy-meta">
+                <span class="strategy-kpi-note">※ ’26년 0,000명 → ’27년 0,000명(계획)</span>
+                <button class="jump-btn" type="button" data-goto="5">첨부1 →</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="axis-block">
+            <p class="axis-lead">직무 사례 중심으로 기초 과정을 재편하고, 현장 확산 인력을 양성</p>
+            <div class="label-box">
+              <div class="label-row">
+                <div class="label-tag">기본 과정 A</div>
+                <div class="label-content">
+                  <div><strong>[대상]</strong> 전 직원 대상(기존 기초 수료자 포함)</div>
+                  <div><strong>[내용]</strong> ①문서 작성 자동화 ②데이터 요약 ③현업 적용 실습</div>
+                </div>
+              </div>
+              <div class="label-row">
+                <div class="label-tag">심화 과정 B</div>
+                <div class="label-content">
+                  <div><strong>[대상]</strong> 보고서·분석 자료 제작 수요가 높은 스텝 및 엔지니어</div>
+                  <div><strong>[내용]</strong> ①도구 연계 워크플로우 ②결과물 품질 검증 ③사례 발표</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="axis-block">
+            <p class="axis-lead">온라인·비대면 과정을 병행 운영하여 시간·장소 제약 없는 학습 지원</p>
+            <div class="compare-grid-2">
+              <div class="compare-card">
+                <div class="compare-card-head">실시간 웨비나 (상·하반기 00차수)</div>
+                <div class="compare-card-body">
+                  <div>• 지정 일정에 온라인 접속해 핵심 기능을 2시간 내 집중 실습</div>
+                  <div class="arrow-note">→ 업무 공백 최소화 및 사내 도구 초기 정착 가속</div>
+                </div>
+              </div>
+              <div class="compare-card">
+                <div class="compare-card-head">상시 이러닝 (연중 자율 수강)<span class="tag-new" title="신설">新</span></div>
+                <div class="compare-card-body">
+                  <div>• ①최신 동향 ②보안·윤리 ③기본 활용 ④우수 사례 4개 모듈 구성</div>
+                  <div class="arrow-note">→ 원하는 시간에 반복 학습, 전사 기본 소양 확보</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="axis-block">
+            <p class="axis-lead">단계별 자산화 프로세스를 통해 우수 결과물을 조직 자산으로 환류</p>
+            <div class="process-flow">
+              <div class="step-box">
+                <div class="step-head">① 수집</div>
+                <div class="step-body">우수 실습 결과물 등록 신청</div>
+              </div>
+              <div class="flow-arrow">▶</div>
+              <div class="step-box">
+                <div class="step-head step-head--s2">② 검증·표준화</div>
+                <div class="step-body">보안·품질 검토 및 직무별 분류</div>
+              </div>
+              <div class="flow-arrow">▶</div>
+              <div class="step-box">
+                <div class="step-head step-head--s3">③ 공유·재사용</div>
+                <div class="step-body">사내 저장소 공개 및 현업 확산</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="posco-footer">
+          <p class="footnote">※ 그룹 공통 기준이며, 사별 맞춤형 요청 과정은 별도 협의 운영</p>
+          <span class="page-num">3/3</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SLIDE 5: L7+L9 첨부 (KPI 표 + 2x2 추진경과 복합형)
+         ===================================================== -->
+    <section class="slide" data-title="【첨부1】 주요 지표 및 추진경과" data-kind="appendix" data-return="4">
+      <div class="slide-inner">
+        <header class="posco-header">
+          <svg class="posco-header-bg" viewBox="0 0 1040 72" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="790,0 858,0 916,72 848,72" fill="#ffffff" opacity="0.28"/>
+            <polygon points="852,0 904,0 962,72 910,72" fill="#e6f6fd" opacity="0.65"/>
+            <polygon points="904,0 1040,0 1040,72 962,72" fill="#eaf7fd"/>
+          </svg>
+          <h1>【첨부1】 주요 지표 및 추진경과</h1>
+          <button class="return-btn" type="button" data-return-btn>← 본문</button>
+        </header>
+
+        <div class="slide-body" style="gap: 14px;">
+          <div>
+            <div class="sec-heading">
+              <span class="sec-heading-text">’26년 주요 KPI 목표 및 실적</span>
+              <span class="table-unit">(기준: ’26.11월 말, 단위: 건 / 점 / %)</span>
+            </div>
+            <table class="posco-table">
+              <colgroup>
+                <col style="width: 24%;">
+                <col style="width: 10%;">
+                <col style="width: 15%;">
+                <col style="width: 15%;">
+                <col style="width: 36%;">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>KPI 지표명</th>
+                  <th>비중</th>
+                  <th>’26년 계획</th>
+                  <th>’26년 실적</th>
+                  <th>지표 정의 및 산정 기준</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-group--blue">현업 과제 적용 건수</td>
+                  <td class="num">40%</td>
+                  <td class="num">100건</td>
+                  <td class="num accent">118건</td>
+                  <td>과제형 과정 수료 후 실무 적용 확인 과제 수</td>
+                </tr>
+                <tr>
+                  <td class="col-group--blue">교육 현업적용도</td>
+                  <td class="num">35%</td>
+                  <td class="num">4.30점</td>
+                  <td class="num accent">4.52점</td>
+                  <td>수료 1개월 후 현업 활용 설문 평균(5점 만점)</td>
+                </tr>
+                <tr>
+                  <td class="col-group--blue">신규 콘텐츠 자산화</td>
+                  <td class="num">25%</td>
+                  <td class="num">20건</td>
+                  <td class="num">22건</td>
+                  <td>표준 템플릿 검증 완료 후 저장소 공개 건수</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="flex: 1; display: flex; flex-direction: column;">
+            <div class="sec-heading">
+              <span class="sec-heading-text">영역별 주요 추진경과</span>
+            </div>
+            <div class="kpi-grid-2x2" style="flex: 1;">
+              <div>
+                <div class="kpi-cell-head">실과제 중심 운영으로 현장 적용성 제고</div>
+                <ul class="detail-list">
+                  <li>사전 과제 적합성 검토 및 중간 게이트 리뷰 정례화</li>
+                  <li>부서 현안 중심의 맞춤형 워크숍 00회 지원</li>
+                </ul>
+              </div>
+              <div>
+                <div class="kpi-cell-head">직무 맞춤형 콘텐츠 모듈화 추진</div>
+                <ul class="detail-list">
+                  <li>사무·기술 직군별 실제 데이터 기반 실습 시나리오 확보</li>
+                  <li>표준 교안과 실습 키트를 패키지화하여 사내강사 배포</li>
+                </ul>
+              </div>
+              <div>
+                <div class="kpi-cell-head">온·오프라인 연계 학습 환경 구축</div>
+                <ul class="detail-list">
+                  <li>실시간 웨비나와 상시 이러닝의 단계별 연계 설계</li>
+                  <li>지역 사업장 접근성 개선으로 참여 기회 확대</li>
+                </ul>
+              </div>
+              <div>
+                <div class="kpi-cell-head">내부 전문역량 상시 고도화</div>
+                <ul class="detail-list">
+                  <li>반기별 신기술 스터디 운영 및 결과물 커리큘럼 즉시 반영</li>
+                  <li>대외 우수 사례 벤치마킹을 통한 운영 프로세스 개선</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="posco-footer">
+          <p class="footnote">* 예시 데이터로 작성된 템플릿 화면입니다. 실제 보고서 작성 시 원문 수치로 대체합니다.</p>
+          <span class="page-num">첨부 1</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Viewer Control Bar -->
+<div class="toolbar" role="toolbar" aria-label="보고서 보기 제어">
+  <button type="button" id="btnPrev" title="이전 슬라이드 (←)">◀</button>
+  <span class="tb-counter" id="tbCounter">1 / 5</span>
+  <button type="button" id="btnNext" title="다음 슬라이드 (→)">▶</button>
+  <span class="tb-sep" aria-hidden="true"></span>
+  <button type="button" id="btnOverview" title="전체 목차 (G)">목차</button>
+  <button type="button" id="btnMode" title="슬라이드 / 연속 보기 전환 (V)">연속보기</button>
+  <button type="button" id="btnFull" title="전체화면 (F)">전체화면</button>
+  <button type="button" id="btnPrint" title="A4 가로 PDF 인쇄">인쇄/PDF</button>
+</div>
+
+<!-- Slide Overview Jump Modal -->
+<div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="슬라이드 목차">
+  <div class="overview-panel">
+    <div class="overview-top">
+      <h2>슬라이드 전체 목차</h2>
+      <button type="button" class="overview-close" id="btnCloseOverview">닫기 (Esc)</button>
+    </div>
+    <div class="overview-list" id="overviewList"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const SLIDE_W = 1040;
+  const SLIDE_H = 720;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const counterEl = document.getElementById('tbCounter');
+  const btnMode = document.getElementById('btnMode');
+  const modal = document.getElementById('overviewModal');
+  const overviewList = document.getElementById('overviewList');
+
+  let current = 0;
+  let lastMainIndex = 0;
+
+  function computeScale() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const padX = vw < 768 ? 12 : 36;
+    const padY = vw < 768 ? 64 : 76;
+    const s = Math.min((vw - padX) / SLIDE_W, (vh - padY) / SLIDE_H);
+    document.documentElement.style.setProperty('--deck-scale', String(Math.max(0.25, s)));
+
+    const paperScale = Math.min(1, (vw - 32) / SLIDE_W);
+    document.documentElement.style.setProperty('--paper-scale', String(Math.max(0.25, paperScale)));
+  }
+
+  function showSlide(idx, updateHash = true) {
+    const next = Math.max(0, Math.min(total - 1, idx));
+    if (slides[current] && slides[current].dataset.kind === 'main' && slides[next].dataset.kind === 'appendix') {
+      lastMainIndex = current;
+    }
+    slides.forEach((el, i) => el.classList.toggle('is-active', i === next));
+    current = next;
+    counterEl.textContent = `${current + 1} / ${total}`;
+    if (updateHash) {
+      history.replaceState(null, '', `#slide-${current + 1}`);
+    }
+    if (document.body.classList.contains('mode-paper')) {
+      slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    refreshOverviewActive();
+  }
+
+  function togglePaperMode() {
+    const isPaper = document.body.classList.toggle('mode-paper');
+    btnMode.textContent = isPaper ? '슬라이드' : '연속보기';
+    computeScale();
+    if (isPaper) {
+      slides[current].scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }
+
+  function buildOverview() {
+    overviewList.innerHTML = '';
+    slides.forEach((el, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'overview-item';
+      const pn = el.querySelector('.page-num');
+      const idxLabel = pn ? pn.textContent.trim() : (i === 0 ? '표지' : `${i + 1}`);
+      const title = el.dataset.title || `슬라이드 ${i + 1}`;
+      btn.innerHTML = `<span class="overview-idx">${idxLabel}</span><span class="overview-title"></span>`;
+      btn.querySelector('.overview-title').textContent = title;
+      btn.addEventListener('click', () => {
+        modal.classList.remove('is-open');
+        showSlide(i);
+      });
+      overviewList.appendChild(btn);
+    });
+    refreshOverviewActive();
+  }
+
+  function refreshOverviewActive() {
+    Array.from(overviewList.children).forEach((el, i) => {
+      el.classList.toggle('is-current', i === current);
+    });
+  }
+
+  function toggleOverview(force) {
+    const open = typeof force === 'boolean' ? force : !modal.classList.contains('is-open');
+    modal.classList.toggle('is-open', open);
+    if (open) refreshOverviewActive();
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  // Wire buttons & TOC / Appendix jumps
+  document.getElementById('btnPrev').addEventListener('click', () => showSlide(current - 1));
+  document.getElementById('btnNext').addEventListener('click', () => showSlide(current + 1));
+  document.getElementById('btnOverview').addEventListener('click', () => toggleOverview());
+  document.getElementById('btnCloseOverview').addEventListener('click', () => toggleOverview(false));
+  modal.addEventListener('click', (e) => { if (e.target === modal) toggleOverview(false); });
+  btnMode.addEventListener('click', togglePaperMode);
+  document.getElementById('btnFull').addEventListener('click', toggleFullscreen);
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+  document.querySelectorAll('[data-goto]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = parseInt(el.dataset.goto, 10) - 1;
+      if (!Number.isNaN(target)) showSlide(target);
+    });
+  });
+
+  document.querySelectorAll('[data-return-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const parentSlide = btn.closest('.slide');
+      const fallback = parseInt(parentSlide?.dataset.return || '2', 10) - 1;
+      const target = lastMainIndex > 0 ? lastMainIndex : fallback;
+      showSlide(target);
+    });
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (modal.classList.contains('is-open')) {
+      if (e.key === 'Escape' || e.key.toLowerCase() === 'g') {
+        e.preventDefault();
+        toggleOverview(false);
+      }
+      return;
+    }
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !document.body.classList.contains('mode-paper'))) {
+      e.preventDefault();
+      showSlide(current + 1);
+    } else if (k === 'ArrowLeft' || k === 'PageUp') {
+      e.preventDefault();
+      showSlide(current - 1);
+    } else if (k === 'Home') {
+      e.preventDefault();
+      showSlide(0);
+    } else if (k === 'End') {
+      e.preventDefault();
+      showSlide(total - 1);
+    } else if (k.toLowerCase() === 'f') {
+      e.preventDefault();
+      toggleFullscreen();
+    } else if (k.toLowerCase() === 'g') {
+      e.preventDefault();
+      toggleOverview();
+    } else if (k.toLowerCase() === 'v') {
+      e.preventDefault();
+      togglePaperMode();
+    }
+  });
+
+  // Touch swipe navigation in Slide mode
+  let touchStartX = null;
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (touchStartX === null || document.body.classList.contains('mode-paper')) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 45) {
+      showSlide(dx < 0 ? current + 1 : current - 1);
+    }
+  }, { passive: true });
+
+  // Hash navigation
+  function applyHash() {
+    const m = location.hash.match(/slide-(\d+)/i);
+    if (m) showSlide(parseInt(m[1], 10) - 1, false);
+  }
+  window.addEventListener('hashchange', applyHash);
+  window.addEventListener('resize', computeScale);
+
+  // Init
+  buildOverview();
+  computeScale();
+  if (location.hash) {
+    applyHash();
+  } else {
+    showSlide(0, false);
+  }
+})();
+</script>
+</body>
+</html>

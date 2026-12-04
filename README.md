@@ -11,6 +11,7 @@
 | write-korean | 독자와 글의 목적에 맞게 한국어 카피, 이메일, 안내문, 설명문, 산문을 쓰고 다듬는 스킬 | `$write-korean` | [SKILL.md](write-korean/SKILL.md) |
 | Simple Slide Design | 무채색·타이포그래피 중심의 간결하고 가독성 높은 발표자료 설계 및 리디자인 | `$simple-slide-design` | [SKILL.md](simple-slide-design/SKILL.md) |
 | posco-report-coach | 업무·경영진 보고서와 문서 이미지의 논리·구조·표현·디자인 검수, 개선 문안 및 시안 제시 | `$posco-report-coach` | [SKILL.md](posco-report-coach/SKILL.md) |
+| posco-paper-make | 보고서 초안을 포스코 A4 가로 페이퍼형 슬라이드 규격의 단일 HTML 보고서로 변환·제작 | `$posco-paper-make` | [SKILL.md](posco-paper-make/SKILL.md) |
 | Make P-Cloud Docker Image | 사내 Windows/WSL 환경에서 P-Cloud용 Linux amd64 Docker 이미지 빌드·검증·TAR 반출 및 장애 진단 | `$make-pcloud-docker-image` | [SKILL.md](make-pcloud-docker-image/SKILL.md) |
 
 새 스킬을 추가할 때 이 표도 함께 업데이트합니다. 에이전트는 먼저 이 표에서 후보를 찾은 뒤 선택한 스킬의 `SKILL.md`를 읽습니다.
@@ -31,15 +32,25 @@ hrdkdh-skill/
 |   `-- references/
 |       `-- html-slide-patterns.md
 |-- posco-report-coach/
-    |-- SKILL.md
-    |-- agents/
-    |   `-- openai.yaml
-    `-- references/
-        |-- content-review.md
-        |-- visual-review.md
-        |-- image-preview.md
-        |-- work-modes.md
-        `-- source-map.md
+|   |-- SKILL.md
+|   |-- agents/
+|   |   `-- openai.yaml
+|   `-- references/
+|       |-- content-review.md
+|       |-- visual-review.md
+|       |-- image-preview.md
+|       |-- work-modes.md
+|       `-- source-map.md
+|-- posco-paper-make/
+|   |-- SKILL.md
+|   |-- agents/
+|   |   `-- openai.yaml
+|   |-- references/
+|   |   |-- design-system.md
+|   |   |-- layout-patterns.md
+|   |   `-- html-runtime-and-qa.md
+|   `-- assets/
+|       `-- template.html
 `-- make-pcloud-docker-image/
     |-- SKILL.md
     |-- agents/
@@ -90,6 +101,7 @@ description: What the skill does and when it should be used.
 Copy-Item -Recurse .\write-korean "$env:USERPROFILE\.codex\skills\"
 Copy-Item -Recurse .\simple-slide-design "$env:USERPROFILE\.codex\skills\"
 Copy-Item -Recurse .\posco-report-coach "$env:USERPROFILE\.codex\skills\"
+Copy-Item -Recurse .\posco-paper-make "$env:USERPROFILE\.codex\skills\"
 Copy-Item -Recurse .\make-pcloud-docker-image "$env:USERPROFILE\.codex\skills\"
 ```
 
@@ -99,12 +111,15 @@ Copy-Item -Recurse .\make-pcloud-docker-image "$env:USERPROFILE\.codex\skills\"
 $write-korean 이 안내문을 처음 방문하는 손님이 한 번에 이해할 수 있게 다듬어 주세요.
 $simple-slide-design 이 발표자료를 간결하고 읽기 쉽게 다시 설계해 주세요.
 $posco-report-coach 첨부한 보고서를 검토하고 우선 수정사항, 근거 위치, 바로 쓸 개선 문안을 제시해 주세요.
+$posco-paper-make 이 보고서 초안을 포스코 A4 가로 스타일의 단일 HTML 슬라이드 보고서로 만들어 주세요.
 $make-pcloud-docker-image 현재 앱을 P-Cloud용 linux/amd64 TAR 이미지로 빌드하고 검증해 주세요.
 ```
 
 설명이 현재 요청과 명확히 일치하면 에이전트가 자동으로 선택할 수도 있습니다.
 
 `posco-report-coach`는 한국어 지침으로 보고서 검수 외에도 빈칸 보고서 설계, 경영진용 1쪽 요약, 예상 질문·답변 준비, 주장별 근거 점검을 지원합니다. 개선 시안 이미지는 실행 환경의 이미지 생성 또는 렌더링 도구가 있을 때 제작하며, 도구가 없으면 문안과 배치 명세를 제공합니다. 교재 기반 원칙과 AI용 보완의 구분은 [출처 지도](posco-report-coach/references/source-map.md)에서 확인할 수 있습니다.
+
+`posco-paper-make`는 포스코 내부 실행운영계획 보고서 9편에서 추출한 A4 가로(27.52×19.05 cm, 1040×720) 판형, 표지·상단 배너·바닥글 규격, 색상·서체·불릿 4단계 위계, 직각 테두리 원칙, 9종 레이아웃 원형을 적용해 초안을 외부 의존성 없는 단일 HTML 슬라이드 보고서로 변환합니다. 슬라이드 보기와 연속 문서 보기 전환, 표지 목차·첨부 상호 이동, A4 가로 PDF 인쇄를 기본 지원합니다.
 
 `make-pcloud-docker-image`는 Windows/WSL 기반 P-Cloud 이미지 제작에서 Docker 데몬과 BuildKit 사전점검, 사내 CA의 안전한 전달 또는 오프라인 의존성 준비, Rocky Linux 이미지 구성, 컨테이너 기동 확인, TAR 및 체크섬 산출을 다룹니다. WSL의 사용자별 등록과 데스크톱 실행 계정 차이를 확인하고, 제어 채널 장애에는 빌드보다 먼저 안정화한 제한형 keepalive와 분리 실행을 적용합니다. TAR도 임시 파일에 저장한 후 성공 시에만 최종 이름으로 전환하며, 실제 산출물 검증 전에는 완료로 판단하지 않습니다.
 
