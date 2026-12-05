@@ -46,6 +46,7 @@ hrdkdh-skill/
 |   |-- agents/
 |   |   `-- openai.yaml
 |   |-- references/
+|   |   |-- writing-and-logic.md
 |   |   |-- design-system.md
 |   |   |-- layout-patterns.md
 |   |   `-- html-runtime-and-qa.md
@@ -121,7 +122,7 @@ $make-pcloud-docker-image 현재 앱을 P-Cloud용 linux/amd64 TAR 이미지로 
 
 `posco-report-coach`는 한국어 지침으로 보고서 검수 외에도 빈칸 보고서 설계, 경영진용 1쪽 요약, 예상 질문·답변 준비, 주장별 근거 점검을 지원합니다. 개선 시안 이미지는 실행 환경의 이미지 생성 또는 렌더링 도구가 있을 때 제작하며, 도구가 없으면 문안과 배치 명세를 제공합니다. 교재 기반 원칙과 AI용 보완의 구분은 [출처 지도](posco-report-coach/references/source-map.md)에서 확인할 수 있습니다.
 
-`posco-paper-make`는 포스코 내부 실행운영계획 보고서 9편에서 추출한 A4 가로(27.52×19.05 cm, 1040×720) 판형, 표지·상단 배너·바닥글 규격, 색상·서체·불릿 4단계 위계, 직각 테두리 원칙, 9종 레이아웃 원형을 적용해 초안을 외부 의존성 없는 단일 HTML 슬라이드 보고서로 변환합니다. 슬라이드 보기와 연속 문서 보기 전환, 표지 목차·첨부 상호 이동, A4 가로 PDF 인쇄를 기본 지원합니다.
+`posco-paper-make`는 포스코 내부 보고서 23편(연도별 실행운영계획 9편 + 26년 과정별 운영계획 14편)의 실측 규격에 `write-korean`·`posco-report-coach`의 문안·논리 원칙을 통합해 초안을 외부 의존성 없는 단일 HTML 슬라이드 보고서로 변환합니다. A4 가로(27.52×19.05 cm, 1040×720) 판형, `Unlimited-SVG` 벡터 표지·배너, 오픈 텍스트 우선 및 표·박스 최소화, 표 좌·우 외곽선 및 내부 세로선 기본 제거, 직각 테두리 원칙, 1~3쪽 표지 생략 운영계획을 포함한 10종 레이아웃 원형과 A4 가로 PDF 인쇄를 지원합니다.
 
 `make-pcloud-docker-image`는 Windows/WSL 기반 P-Cloud 이미지 제작에서 Docker 데몬과 BuildKit 사전점검, 사내 CA의 안전한 전달 또는 오프라인 의존성 준비, Rocky Linux 이미지 구성, 컨테이너 기동 확인, TAR 및 체크섬 산출을 다룹니다. WSL의 사용자별 등록과 데스크톱 실행 계정 차이를 확인하고, 제어 채널 장애에는 빌드보다 먼저 안정화한 제한형 keepalive와 분리 실행을 적용합니다. TAR도 임시 파일에 저장한 후 성공 시에만 최종 이름으로 전환하며, 실제 산출물 검증 전에는 완료로 판단하지 않습니다.
 
