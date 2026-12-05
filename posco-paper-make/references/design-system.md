@@ -60,6 +60,8 @@
 
 ## 3. 본문 상단 헤더 배너 및 바닥글 규격
 
+- **표지·배너 벡터 자산**: 원본 PPTX 배경(`image2.jpeg`, `image1.jpeg` 크롭·수평반전)을 `baidu/Unlimited-SVG` 모델로 벡터라이즈하고 원본 그라데이션 정합을 보정한 [assets/bg-cover.svg](../assets/bg-cover.svg)(`viewBox="0 128 1024 768"`)와 [assets/bg-header.svg](../assets/bg-header.svg)(`viewBox="0 256 1024 512"`)를 [assets/template.html](../assets/template.html)의 공유 `<symbol>`로 내장해 사용한다.
+
 ### 상단 헤더 배너 (`height: 72px`)
 실제 보고서 마스터(`2022~2027`)는 상단 `1.90 cm` 배너 이미지를 수평 반전(`flipH=1`)하여 사용한다.
 - **좌측 0%~76% (대제목 배경)**: 딥 포스코 블루 `#1876A4` → `#1B77A4` → `#4FA2CC`

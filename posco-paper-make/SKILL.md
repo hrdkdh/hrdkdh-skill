@@ -39,7 +39,7 @@ metadata:
 |---|---|---|
 | 1. 규격·색상·타이포 확인 | [references/design-system.md](references/design-system.md) | A4 가로 1040×720 캔버스, 표지·상단 배너·바닥글 좌표, 색상 토큰, 4단계 폰트·불릿 위계, 표·직각 규칙 |
 | 2. 슬라이드별 레이아웃 선정 | [references/layout-patterns.md](references/layout-patterns.md) | 포스코 보고서 9종 슬라이드 원형과 콘텐츠별 매핑 기준, HTML 마크업 패턴 |
-| 3. HTML 구현 및 베이스 스켈레톤 | [assets/template.html](assets/template.html) | 순수 CSS/SVG 표지·헤더, 9종 컴포넌트 스타일, 슬라이드/연속보기·인쇄 런타임이 내장된 단일 HTML 템플릿 |
+| 3. HTML 구현 및 베이스 스켈레톤 | [assets/template.html](assets/template.html) | `Unlimited-SVG` 기반 벡터 표지·헤더 `<symbol>`([bg-cover.svg](assets/bg-cover.svg), [bg-header.svg](assets/bg-header.svg)), 9종 컴포넌트 스타일, 슬라이드/연속보기·인쇄 런타임 내장 템플릿 |
 | 4. 뷰어 동작 및 시각 QA | [references/html-runtime-and-qa.md](references/html-runtime-and-qa.md) | 키보드·목차·첨부 이동 인터랙션, A4 가로 인쇄 설정, 오버플로·렌더링 최종 검수 체크리스트 |
 
 ## 제작 절차 (5단계)
@@ -59,7 +59,7 @@ metadata:
 - **4단계 텍스트·불릿 위계**: 전략/섹션 바(`18.5–21px Bold`) → 1수준 핵심 항목(`■`/`❑`/`[키워드]` `18px Bold`) → 2수준 세부 설명(`-`/`•` `15–16px Regular`, 고유명사 `『...』` Bold) → 3수준 효과/각주(`→` Bold / `※`, `*` `12–13.5px`).
 
 ### 3단계: `assets/template.html`을 바탕으로 단일 HTML 보고서를 조립한다
-- [assets/template.html](assets/template.html)의 CSS 변수·프레임·컴포넌트 클래스·JS 런타임을 그대로 기반으로 삼아 **외부 CDN·외부 이미지 의존성이 전혀 없는 단일 `.html` 파일**을 작성한다.
+- [assets/template.html](assets/template.html)의 CSS 변수·프레임·컴포넌트 클래스·JS 런타임과 `<body>` 최상단의 공유 SVG `<defs>`/`<symbol>`(`#posco-cover-bg-sym`, `#posco-header-bg-sym`)을 그대로 유지해 **외부 CDN·외부 이미지 의존성이 전혀 없는 단일 `.html` 파일**을 작성한다. `<defs>`를 개별 `.slide` 안에 넣으면 비활성(`display: none`) 슬라이드 전환 시 그라데이션이 깨질 수 있으므로 반드시 `<body>` 최상단에 둔다.
 - 표지 목차 항목은 해당 장의 첫 슬라이드로 이동하는 클릭 링크로 연결한다.
 - 본문 슬라이드에서 관련 `【첨부】`가 있으면 전략 바 우측에 첨부 이동 버튼을 두고, 첨부 슬라이드 헤더 우측에는 원래 본문으로 돌아가는 `← 본문` 버튼을 둔다.
 - 본문 쪽번호(`1/N`)는 표지와 첨부를 제외한 **본문 슬라이드 수 기준**으로 표기하고, 첨부는 `첨부 1` 또는 전체 쪽수로 일관 표기한다.

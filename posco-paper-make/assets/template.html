@@ -67,6 +67,8 @@
     background: var(--desk-bg);
     color: var(--ink);
     font-family: 'Malgun Gothic', '맑은 고딕', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     overflow: hidden;
   }
@@ -156,7 +158,7 @@
      L1. COVER SLIDE (POSCO Standard A4 Landscape Cover)
      ========================================================= */
   .slide--cover .slide-inner {
-    background: linear-gradient(40deg, #bbe4f8 0%, #ddf2fd 28%, #f4fafe 56%, #ffffff 82%);
+    background: #ffffff;
   }
 
   .cover-bg {
@@ -315,7 +317,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
-    background: linear-gradient(90deg, #146d9b 0%, #1d7aa8 52%, #5daed3 76%, #c3e7fa 88%, #eaf7fd 100%);
+    background: #1875a3;
   }
 
   .posco-header-bg {
@@ -1548,6 +1550,94 @@
 </style>
 </head>
 <body>
+<!-- Shared POSCO Background SVG Symbols (Vectorized via Unlimited-SVG; kept outside slides so gradients resolve in all view/print modes) -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+  <defs>
+    <!-- Cover Background Gradients (assets/bg-cover.svg) -->
+    <linearGradient id="posco-cov-upper-sky" x1="0" y1="128" x2="120" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bce6fa"/>
+      <stop offset="1" stop-color="#89ccef"/>
+    </linearGradient>
+    <linearGradient id="posco-cov-broad-plane" x1="0" y1="896" x2="760" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bde5f9"/>
+      <stop offset="0.42" stop-color="#e3f5fd"/>
+      <stop offset="0.78" stop-color="#f9fdff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="posco-cov-right-fold" x1="1024" y1="567" x2="800" y2="781" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bae6f9"/>
+      <stop offset="0.55" stop-color="#e4f6fd"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="posco-cov-lower-sheet" x1="544" y1="896" x2="1024" y2="669" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b8e4f9"/>
+      <stop offset="0.52" stop-color="#92d0f0"/>
+      <stop offset="1" stop-color="#b8e5f9"/>
+    </linearGradient>
+    <linearGradient id="posco-cov-mid-ribbon" x1="780" y1="896" x2="1024" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#53a7d2"/>
+      <stop offset="1" stop-color="#85c8eb"/>
+    </linearGradient>
+    <linearGradient id="posco-cov-corner-blue" x1="820" y1="896" x2="1024" y2="752" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a77a6"/>
+      <stop offset="1" stop-color="#136895"/>
+    </linearGradient>
+
+    <!-- Body Header Banner Gradients (assets/bg-header.svg) -->
+    <linearGradient id="posco-hdr-wall" x1="0" y1="680" x2="880" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#146c9a"/>
+      <stop offset="0.38" stop-color="#1875a3"/>
+      <stop offset="0.72" stop-color="#4ea3cc"/>
+      <stop offset="1" stop-color="#7bc4e5"/>
+    </linearGradient>
+    <linearGradient id="posco-hdr-depth" x1="220" y1="768" x2="620" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d5b86" stop-opacity="0"/>
+      <stop offset="0.36" stop-color="#0d5b86" stop-opacity="0.34"/>
+      <stop offset="0.68" stop-color="#3a92bc" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#8fd4ee" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="posco-hdr-edge-shadow" x1="778" y1="512" x2="910" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3e95bd" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#3e95bd" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#3e95bd" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="posco-hdr-fold-light" x1="778" y1="512" x2="936" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.26" stop-color="#f2fbfe"/>
+      <stop offset="0.64" stop-color="#cdecf9"/>
+      <stop offset="1" stop-color="#9fd6f0"/>
+    </linearGradient>
+    <linearGradient id="posco-hdr-fold-edge" x1="778" y1="256" x2="885" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="posco-hdr-outer-face" x1="840" y1="512" x2="1024" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f2fafe"/>
+      <stop offset="1" stop-color="#e7f6fc"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="posco-cover-bg-sym" viewBox="0 128 1024 768" preserveAspectRatio="none">
+    <path fill="url(#posco-cov-upper-sky)" d="M0 128H1024V896H0Z"/>
+    <path fill="url(#posco-cov-broad-plane)" d="M0 312 465 128H1024V752L544 896H0Z"/>
+    <path fill="url(#posco-cov-right-fold)" d="M800 781 1024 567V669Z"/>
+    <path fill="url(#posco-cov-lower-sheet)" d="M544 896 800 781 1024 669V752L800 896Z"/>
+    <path fill="url(#posco-cov-mid-ribbon)" d="M788 896 1024 726V758L828 896Z" opacity="0.85"/>
+    <path fill="url(#posco-cov-corner-blue)" d="M832 896 1024 756V896Z"/>
+    <path fill="#ffffff" d="M544 896 800 781 640 896Z" opacity="0.78"/>
+  </symbol>
+
+  <symbol id="posco-header-bg-sym" viewBox="0 256 1024 512" preserveAspectRatio="none">
+    <path fill="url(#posco-hdr-wall)" d="M0 256H1024V768H0Z"/>
+    <path fill="url(#posco-hdr-depth)" d="M0 256H920V768H0Z"/>
+    <path fill="url(#posco-hdr-edge-shadow)" d="M778 256H844L976 768H878Z"/>
+    <path fill="url(#posco-hdr-fold-light)" d="M782 256H844L976 768H900Z"/>
+    <path fill="#77bce0" opacity="0.32" d="M782 256H804L928 768H888Z"/>
+    <path fill="url(#posco-hdr-fold-edge)" d="M782 256H836L902 580Z"/>
+    <path fill="url(#posco-hdr-outer-face)" d="M844 256H1024V768H976Z"/>
+  </symbol>
+</svg>
 <div class="stage">
   <main class="deck" id="deck" aria-label="포스코 페이퍼 슬라이드 보고서">
 
@@ -1556,17 +1646,8 @@
          ===================================================== -->
     <section class="slide slide--cover is-active" data-title="표지" data-kind="cover">
       <div class="slide-inner">
-        <svg class="cover-bg" viewBox="0 0 1040 720" preserveAspectRatio="none" aria-hidden="true">
-          <!-- Top-left POSCO sky ribbon -->
-          <polygon points="0,0 470,0 0,175" fill="#9cd6f4" opacity="0.72"/>
-          <polygon points="0,0 350,0 0,126" fill="#82c7ee" opacity="0.45"/>
-          <!-- Bottom-right POSCO layered diagonal ribbons -->
-          <polygon points="560,720 1040,405 1040,720" fill="#d8f0fc" opacity="0.88"/>
-          <polygon points="650,720 1040,498 1040,720" fill="#a2d7f2" opacity="0.90"/>
-          <polygon points="785,720 1040,560 1040,720" fill="#59acd3" opacity="0.92"/>
-          <polygon points="875,720 1040,586 1040,720" fill="#1775a5"/>
-          <!-- Subtle prism highlight -->
-          <polygon points="730,720 1040,498 1040,520 760,720" fill="#ffffff" opacity="0.42"/>
+        <svg class="cover-bg" viewBox="0 0 1024 768" preserveAspectRatio="none" aria-hidden="true">
+          <use href="#posco-cover-bg-sym" width="1024" height="768"/>
         </svg>
 
         <div class="cover-ci">
@@ -1599,10 +1680,8 @@
     <section class="slide" data-title="Ⅰ. ’26년 주요성과" data-kind="main">
       <div class="slide-inner">
         <header class="posco-header">
-          <svg class="posco-header-bg" viewBox="0 0 1040 72" preserveAspectRatio="none" aria-hidden="true">
-            <polygon points="790,0 858,0 916,72 848,72" fill="#ffffff" opacity="0.28"/>
-            <polygon points="852,0 904,0 962,72 910,72" fill="#e6f6fd" opacity="0.65"/>
-            <polygon points="904,0 1040,0 1040,72 962,72" fill="#eaf7fd"/>
+          <svg class="posco-header-bg" viewBox="0 0 1024 512" preserveAspectRatio="none" aria-hidden="true">
+            <use href="#posco-header-bg-sym" width="1024" height="512"/>
           </svg>
           <h1>Ⅰ. ’26년 주요성과</h1>
         </header>
@@ -1666,10 +1745,8 @@
     <section class="slide" data-title="Ⅱ. ’27년 실행전략" data-kind="main">
       <div class="slide-inner">
         <header class="posco-header">
-          <svg class="posco-header-bg" viewBox="0 0 1040 72" preserveAspectRatio="none" aria-hidden="true">
-            <polygon points="790,0 858,0 916,72 848,72" fill="#ffffff" opacity="0.28"/>
-            <polygon points="852,0 904,0 962,72 910,72" fill="#e6f6fd" opacity="0.65"/>
-            <polygon points="904,0 1040,0 1040,72 962,72" fill="#eaf7fd"/>
+          <svg class="posco-header-bg" viewBox="0 0 1024 512" preserveAspectRatio="none" aria-hidden="true">
+            <use href="#posco-header-bg-sym" width="1024" height="512"/>
           </svg>
           <h1>Ⅱ. ’27년 실행전략</h1>
         </header>
@@ -1751,10 +1828,8 @@
     <section class="slide" data-title="Ⅲ. 전략별 주요내용" data-kind="main">
       <div class="slide-inner">
         <header class="posco-header">
-          <svg class="posco-header-bg" viewBox="0 0 1040 72" preserveAspectRatio="none" aria-hidden="true">
-            <polygon points="790,0 858,0 916,72 848,72" fill="#ffffff" opacity="0.28"/>
-            <polygon points="852,0 904,0 962,72 910,72" fill="#e6f6fd" opacity="0.65"/>
-            <polygon points="904,0 1040,0 1040,72 962,72" fill="#eaf7fd"/>
+          <svg class="posco-header-bg" viewBox="0 0 1024 512" preserveAspectRatio="none" aria-hidden="true">
+            <use href="#posco-header-bg-sym" width="1024" height="512"/>
           </svg>
           <h1>Ⅲ. 전략별 주요내용</h1>
         </header>
@@ -1845,10 +1920,8 @@
     <section class="slide" data-title="【첨부1】 주요 지표 및 추진경과" data-kind="appendix" data-return="4">
       <div class="slide-inner">
         <header class="posco-header">
-          <svg class="posco-header-bg" viewBox="0 0 1040 72" preserveAspectRatio="none" aria-hidden="true">
-            <polygon points="790,0 858,0 916,72 848,72" fill="#ffffff" opacity="0.28"/>
-            <polygon points="852,0 904,0 962,72 910,72" fill="#e6f6fd" opacity="0.65"/>
-            <polygon points="904,0 1040,0 1040,72 962,72" fill="#eaf7fd"/>
+          <svg class="posco-header-bg" viewBox="0 0 1024 512" preserveAspectRatio="none" aria-hidden="true">
+            <use href="#posco-header-bg-sym" width="1024" height="512"/>
           </svg>
           <h1>【첨부1】 주요 지표 및 추진경과</h1>
           <button class="return-btn" type="button" data-return-btn>← 본문</button>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 128 1024 768" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="posco-cov-upper-sky" x1="0" y1="128" x2="120" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bce6fa"/>
+      <stop offset="1" stop-color="#89ccef"/>
+    </linearGradient>
+    <linearGradient id="posco-cov-broad-plane" x1="0" y1="896" x2="760" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bde5f9"/>
+      <stop offset="0.42" stop-color="#e3f5fd"/>
+      <stop offset="0.78" stop-color="#f9fdff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="posco-cov-right-fold" x1="1024" y1="567" x2="800" y2="781" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bae6f9"/>
+      <stop offset="0.55" stop-color="#e4f6fd"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="posco-cov-lower-sheet" x1="544" y1="896" x2="1024" y2="669" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b8e4f9"/>
+      <stop offset="0.52" stop-color="#92d0f0"/>
+      <stop offset="1" stop-color="#b8e5f9"/>
+    </linearGradient>
+    <linearGradient id="posco-cov-mid-ribbon" x1="780" y1="896" x2="1024" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#53a7d2"/>
+      <stop offset="1" stop-color="#85c8eb"/>
+    </linearGradient>
+    <linearGradient id="posco-cov-corner-blue" x1="820" y1="896" x2="1024" y2="752" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a77a6"/>
+      <stop offset="1" stop-color="#136895"/>
+    </linearGradient>
+  </defs>
+  <g id="background">
+    <path fill="url(#posco-cov-upper-sky)" d="M0 128H1024V896H0Z"/>
+  </g>
+  <g id="broad-diagonal-plane">
+    <path fill="url(#posco-cov-broad-plane)" d="M0 312 465 128H1024V752L544 896H0Z"/>
+  </g>
+  <g id="right-diagonal-facet">
+    <path fill="url(#posco-cov-right-fold)" d="M800 781 1024 567V669Z"/>
+  </g>
+  <g id="lower-diagonal-sheet">
+    <path fill="url(#posco-cov-lower-sheet)" d="M544 896 800 781 1024 669V752L800 896Z"/>
+  </g>
+  <g id="mid-diagonal-ribbon">
+    <path fill="url(#posco-cov-mid-ribbon)" d="M788 896 1024 726V758L828 896Z" opacity="0.85"/>
+  </g>
+  <g id="bottom-diagonal-shadow">
+    <path fill="url(#posco-cov-corner-blue)" d="M832 896 1024 756V896Z"/>
+  </g>
+  <g id="bottom-diagonal-highlight">
+    <path fill="#ffffff" d="M544 896 800 781 640 896Z" opacity="0.78"/>
+  </g>
+</svg>

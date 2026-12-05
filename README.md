@@ -50,7 +50,9 @@ hrdkdh-skill/
 |   |   |-- layout-patterns.md
 |   |   `-- html-runtime-and-qa.md
 |   `-- assets/
-|       `-- template.html
+|       |-- template.html
+|       |-- bg-cover.svg
+|       `-- bg-header.svg
 `-- make-pcloud-docker-image/
     |-- SKILL.md
     |-- agents/
