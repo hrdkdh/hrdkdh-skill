@@ -545,6 +545,148 @@
     color: var(--ink);
   }
 
+  /* L10 3-Band FIR Components: Left Chart / Right Issues + Grounded Square-Cornered Boxes */
+  .brief-top {
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .brief-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brief-col--divided {
+    border-left: 1px solid var(--border-row);
+    padding-left: 20px;
+  }
+
+  .brief-issues {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .brief-issues li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 13.2px;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  .brief-issues li::before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 9px;
+    color: var(--blue-primary);
+  }
+
+  .kw-pill {
+    display: inline-block;
+    font-size: 11.2px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--posco-ci);
+    background: #eef5fa;
+    padding: 1px 5px;
+    margin: 1px 3px 1px 0;
+    white-space: nowrap;
+  }
+
+  .rec-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rec-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .rec-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .rec-grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+  /* Grounded Square-Cornered Action/Recommendation Box (Strictly border-radius: 0) */
+  .rec-box {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #c5d6e8;
+    border-top: 2.5px solid var(--blue-primary);
+    border-radius: 0;
+    background: var(--blue-pale);
+    padding: 10px 12px 9px;
+  }
+
+  .rec-box--deep {
+    border-top-color: var(--blue-deep);
+  }
+
+  .rec-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--posco-navy);
+  }
+
+  .rec-head .circle-num {
+    width: 19px;
+    height: 19px;
+    font-size: 11.5px;
+    background: var(--posco-banner-l);
+  }
+
+  .rec-bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.8px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .rec-bullets li {
+    position: relative;
+    padding-left: 10px;
+  }
+
+  .rec-bullets li::before {
+    content: "-";
+    position: absolute;
+    left: 0;
+    color: var(--blue-primary);
+    font-weight: 700;
+  }
+
+  .rec-effect {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border-light);
+    font-size: 12.2px;
+    font-weight: 700;
+    color: var(--posco-navy);
+  }
+
   /* =========================================================
      SHARED SECTION HEADINGS & BARS (Strictly border-radius: 0)
      ========================================================= */
@@ -1788,6 +1930,7 @@
             <li><a href="#slide-3" data-goto="3">Ⅱ. ’27년 실행전략</a></li>
             <li><a href="#slide-4" data-goto="4">Ⅲ. 전략별 주요내용</a></li>
             <li class="toc-appendix"><a href="#slide-5" data-goto="5"><span class="toc-tag">[첨부]</span><span>’27년 추진 현황 및 KPI 실적</span></a></li>
+            <li class="toc-appendix"><a href="#slide-6" data-goto="6"><span class="toc-tag">[참고]</span><span>L10 1~2쪽 단기 브리프 표준 원형</span></a></li>
           </ol>
         </nav>
 
@@ -2143,13 +2286,172 @@
       </div>
     </section>
 
+    <!-- =====================================================
+         SLIDE 6: L10 1~2쪽 단기 브리프 표준 원형 (표지 생략 시 단독 사용 기준)
+         ===================================================== -->
+    <section class="slide layout-open-brief" data-title="[참고] L10 1~2쪽 단기 브리프 표준 원형" data-kind="appendix" data-return="2">
+      <div class="slide-inner">
+        <header class="posco-header">
+          <svg class="posco-header-bg" viewBox="0 0 1024 512" preserveAspectRatio="none" aria-hidden="true">
+            <use href="#posco-header-bg-sym" width="1024" height="512"/>
+          </svg>
+          <h1>’27년 OO 분야 동향 전망 및 대응 방향 (L10 1쪽 브리프 예시)</h1>
+          <div class="header-meta">
+            <span class="header-meta-org">OO그룹 동향 브리프</span>
+            <span class="header-meta-date">’26.12.05</span>
+          </div>
+        </header>
+
+        <div class="slide-body" style="gap: 12px;">
+          <p class="open-headline tight" style="font-size: 18.5px; padding-bottom: 7px;">
+            시범 도입 단계를 넘어 <span class="accent">핵심 영역 A · 실행 통제 B · 성과 검증 C</span> 중심의 현장 전환 가속
+          </p>
+
+          <!-- Band 1: Left Minimal Horizontal Bar Chart (3~5 metrics) / Right Open Issues -->
+          <div class="brief-top">
+            <div class="brief-col">
+              <div class="sec-heading" style="font-size: 15.8px; margin-bottom: 5px;">
+                <span class="sec-heading-text">주요 전망 지표 요약 (예시)</span>
+                <span class="table-unit">단위: % (각 기관 전망치)</span>
+              </div>
+              <svg width="100%" height="142" viewBox="0 0 500 142" role="img" aria-label="주요 전망 지표 가로 막대 예시">
+                <text x="0" y="19" font-size="12.2" font-weight="700" fill="#111111">핵심 보안·통제 투자 증가율</text>
+                <text x="206" y="19" text-anchor="end" font-size="10.6" fill="#555555">(기관 A)</text>
+                <rect x="214" y="7" width="180" height="17" fill="#145998"/>
+                <text x="401" y="20" font-size="12.5" font-weight="700" fill="#002060">45~50%</text>
+
+                <text x="0" y="54" font-size="12.2" font-weight="700" fill="#111111">주요 기업 인프라 증액 승인 비율</text>
+                <text x="206" y="54" text-anchor="end" font-size="10.6" fill="#555555">(기관 B)</text>
+                <rect x="214" y="42" width="166" height="17" fill="#2e75b6"/>
+                <text x="387" y="55" font-size="12.5" font-weight="700" fill="#002060">45%</text>
+
+                <text x="0" y="89" font-size="12.2" font-weight="700" fill="#111111">성과 미흡 시범과제 중단 위험</text>
+                <text x="206" y="89" text-anchor="end" font-size="10.6" fill="#555555">(기관 C)</text>
+                <rect x="214" y="77" width="148" height="17" fill="#ed7d31"/>
+                <text x="369" y="90" font-size="12.5" font-weight="700" fill="#b45309">40% 이상</text>
+
+                <text x="0" y="124" font-size="12.2" font-weight="700" fill="#111111">신규 인프라 다변화 요구 비율</text>
+                <text x="206" y="124" text-anchor="end" font-size="10.6" fill="#555555">(기관 D)</text>
+                <rect x="214" y="112" width="92" height="17" fill="#5a9bd4"/>
+                <text x="313" y="125" font-size="12.5" font-weight="700" fill="#002060">25%</text>
+              </svg>
+            </div>
+
+            <div class="brief-col brief-col--divided">
+              <div class="sec-heading" style="font-size: 15.8px; margin-bottom: 5px;">
+                <span class="sec-heading-text">핵심 이슈 (Issue)</span>
+                <span class="table-unit">검증·통제 중심 전환</span>
+              </div>
+              <ul class="brief-issues">
+                <li><strong class="navy">비용 대비 성과 검증 압박:</strong> <span class="tight">전체 기술 예산 비중이 확대되며 투자 효율 미흡 과제의 <span class="accent">40% 이상 정리</span> 전망</span></li>
+                <li><strong class="navy">자율 운영 확대 대비 통제 공백:</strong> <span class="tight">권한 관리와 자동 검증 체계 미비 시 보안·운영 리스크가 크게 증가할 우려</span></li>
+                <li><strong class="navy">인프라 병목과 공급망 다변화:</strong> <span class="tight">특정 벤더·자원 종속을 완화하기 위해 <span class="accent">경량 모델·인프라 다변화</span> 전략 병행</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Band 2: 1 Minimal Horizontal-Only Table (NO L/R outer borders, NO vertical lines) -->
+          <div>
+            <div class="sec-heading" style="font-size: 15.8px; margin-bottom: 5px;">
+              <span class="sec-heading-text">핵심 트렌드 및 전후 전환 양상 (As-Is → To-Be)</span>
+              <span class="table-unit">표 좌우·세로선 미사용 표준</span>
+            </div>
+            <table class="posco-table posco-table--dense">
+              <colgroup>
+                <col style="width: 17%;">
+                <col style="width: 21%;">
+                <col style="width: 38%;">
+                <col style="width: 24%;">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>변화 축</th>
+                  <th>기존 (As-Is)</th>
+                  <th>전환 방향 (To-Be)</th>
+                  <th>핵심 키워드</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-group--blue">① 자율 실행 통제</td>
+                  <td class="muted">개별 보조 도구 활용</td>
+                  <td class="tight">다중 업무 연계 및 <strong>권한·맥락·자동 검증</strong> 체계 내재화</td>
+                  <td><span class="kw-pill">맥락 플랫폼</span><span class="kw-pill">권한 관리</span><span class="kw-pill">검증 하네스</span></td>
+                </tr>
+                <tr>
+                  <td class="col-group--blue">② 현장·도메인 확장</td>
+                  <td class="muted">문서·텍스트 작성 중심</td>
+                  <td class="tight">정량 데이터·설비·가상 검증 결합으로 <strong>현장 적용 범위</strong> 확장</td>
+                  <td><span class="kw-pill">정량 모델</span><span class="kw-pill">가상 검증</span><span class="kw-pill">현장 자동화</span></td>
+                </tr>
+                <tr>
+                  <td class="col-group--blue">③ 성과·비용 규율</td>
+                  <td class="muted">단발성 시범(PoC) 확산</td>
+                  <td class="tight">업무 단위 <strong>처리시간·비용 절감</strong> 기준의 선별 투자 정착</td>
+                  <td><span class="kw-pill">단위경제</span><span class="kw-pill">업무 재설계</span><span class="kw-pill">모델 최적화</span></td>
+                </tr>
+                <tr>
+                  <td class="col-group--blue">④ 인프라·보안 다변화</td>
+                  <td class="muted">단일 벤더·환경 종속</td>
+                  <td class="tight">데이터 주권 확보, <strong>가속기·모델 다변화</strong> 및 상시 보안 대응</td>
+                  <td><span class="kw-pill">데이터 주권</span><span class="kw-pill">인프라 다변화</span><span class="kw-pill">자율 보안</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Band 3: Grounded 3-Column Square-Cornered Boxes (NO stray divider above heading!) -->
+          <div class="rec-wrap">
+            <div class="sec-heading" style="font-size: 15.8px; margin-bottom: 5px;">
+              <span class="sec-heading-text">우선 대응 방향 (Recommend)</span>
+              <span class="table-unit">하단 직각 박스 묶음 표준</span>
+            </div>
+            <div class="rec-grid">
+              <div class="rec-box rec-box--deep">
+                <div class="rec-head"><span class="circle-num">1</span>기준 데이터·업무 흐름 정비</div>
+                <ul class="rec-bullets">
+                  <li class="tight">사내 규정·용어·데이터를 표준 맥락 구조로 연결</li>
+                  <li class="tight">도구 덧씌우기 대신 핵심 업무 절차를 재설계</li>
+                  <li class="tight">표준 산출물 공유 체계로 우수 사례 재사용 확산</li>
+                </ul>
+                <div class="rec-effect tight">→ 실행 정확도 제고 및 반복 처리시간 단축</div>
+              </div>
+              <div class="rec-box">
+                <div class="rec-head"><span class="circle-num">2</span>통제·보안·검증 기준 선구축</div>
+                <ul class="rec-bullets">
+                  <li class="tight">최소 권한·승인 단계·즉시 중단 기준 사전 수립</li>
+                  <li class="tight">산출물 자동 검증 절차로 품질·보안 리스크 차단</li>
+                  <li class="tight">운영 비용 상한·감사 로그 모니터링 상시 적용</li>
+                </ul>
+                <div class="rec-effect tight">→ 운영 장애·과제 중단 위험 선제 예방</div>
+              </div>
+              <div class="rec-box">
+                <div class="rec-head"><span class="circle-num">3</span>현장 검증 및 실무 역량 내재화</div>
+                <ul class="rec-bullets">
+                  <li class="tight">단발 PoC를 정리하고 효과 검증 과제 중심 확산</li>
+                  <li class="tight">직무교육에 문제정의·결과 검증 실습을 반영</li>
+                  <li class="tight">현업 도메인 전문가와 기술 인력 협업 체계 강화</li>
+                </ul>
+                <div class="rec-effect tight">→ 투자 효율 극대화 및 현장 자생력 확보</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="posco-footer">
+          <p class="footnote">* 예시 데이터 기반 L10 단기 브리프 참고 화면입니다. 1~2쪽 단독 보고서 제작 시 표지 없이 본 레이아웃을 기준으로 작성합니다.</p>
+          <span class="page-num">참고 1</span>
+        </footer>
+      </div>
+    </section>
+
   </main>
 </div>
 
 <!-- Viewer Control Bar -->
 <div class="toolbar" role="toolbar" aria-label="보고서 보기 제어">
   <button type="button" id="btnPrev" title="이전 슬라이드 (←)">◀</button>
-  <span class="tb-counter" id="tbCounter">1 / 5</span>
+  <span class="tb-counter" id="tbCounter">1 / 6</span>
   <button type="button" id="btnNext" title="다음 슬라이드 (→)">▶</button>
   <span class="tb-sep" aria-hidden="true"></span>
   <button type="button" id="btnOverview" title="전체 목차 (G)">목차</button>
@@ -2261,10 +2563,17 @@
     }
   }
 
+  // Auto-hide multi-slide controls when report has only 1 slide
+  if (total <= 1) {
+    document.getElementById('btnPrev')?.remove();
+    document.getElementById('btnNext')?.remove();
+    document.getElementById('btnOverview')?.remove();
+  }
+
   // Wire buttons & TOC / Appendix jumps
-  document.getElementById('btnPrev').addEventListener('click', () => showSlide(current - 1));
-  document.getElementById('btnNext').addEventListener('click', () => showSlide(current + 1));
-  document.getElementById('btnOverview').addEventListener('click', () => toggleOverview());
+  document.getElementById('btnPrev')?.addEventListener('click', () => showSlide(current - 1));
+  document.getElementById('btnNext')?.addEventListener('click', () => showSlide(current + 1));
+  document.getElementById('btnOverview')?.addEventListener('click', () => toggleOverview());
   document.getElementById('btnCloseOverview').addEventListener('click', () => toggleOverview(false));
   modal.addEventListener('click', (e) => { if (e.target === modal) toggleOverview(false); });
   btnMode.addEventListener('click', togglePaperMode);
