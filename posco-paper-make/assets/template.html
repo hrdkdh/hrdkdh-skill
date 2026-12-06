@@ -56,6 +56,44 @@
     --status-risk: #d93025;
   }
 
+  /* Cross-OS Malgun Gothic Metric Sync:
+     Windows (or macOS with malgun.ttf/malgunbd.ttf installed in ~/Library/Fonts) renders native Malgun Gothic.
+     macOS/Linux without Malgun Gothic falls back to local Apple SD Gothic Neo / Noto Sans CJK scaled to
+     Malgun Gothic's exact full-square advance width (1000/880 ≈ 113%) & vertical metrics so line breaks
+     and box heights match Windows 1:1. */
+  @font-face {
+    font-family: 'Malgun Gothic Metric Fallback';
+    src: local('AppleSDGothicNeo-Regular'), local('Apple SD Gothic Neo Regular'),
+         local('NotoSansCJKkr-Regular'), local('Noto Sans CJK KR Regular');
+    font-weight: 400;
+    size-adjust: 113%;
+    ascent-override: 100%;
+    descent-override: 26%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Malgun Gothic Metric Fallback';
+    src: local('AppleSDGothicNeo-SemiBold'), local('Apple SD Gothic Neo SemiBold'),
+         local('AppleSDGothicNeo-Medium'), local('NotoSansCJKkr-Medium');
+    font-weight: 600;
+    size-adjust: 113%;
+    ascent-override: 100%;
+    descent-override: 26%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: 'Malgun Gothic Metric Fallback';
+    src: local('AppleSDGothicNeo-Bold'), local('Apple SD Gothic Neo Bold'),
+         local('NotoSansCJKkr-Bold'), local('Noto Sans CJK KR Bold');
+    font-weight: 700;
+    size-adjust: 113%;
+    ascent-override: 100%;
+    descent-override: 26%;
+    line-gap-override: 0%;
+  }
+
   *, *::before, *::after {
     box-sizing: border-box;
   }
@@ -67,7 +105,7 @@
     height: 100%;
     background: var(--desk-bg);
     color: var(--ink);
-    font-family: 'Malgun Gothic', '맑은 고딕', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    font-family: 'Malgun Gothic', '맑은 고딕', 'Malgun Gothic Metric Fallback', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
     word-break: keep-all;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
@@ -605,23 +643,22 @@
   }
 
   .rec-wrap {
-    flex: 1;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
   }
 
   .rec-grid {
-    flex: 1;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
     align-items: stretch;
   }
 
-  .rec-grid--2 { grid-template-columns: repeat(2, 1fr); }
-  .rec-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .rec-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rec-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-  /* Grounded Square-Cornered Action/Recommendation Box (Strictly border-radius: 0) */
+  /* Grounded Square-Cornered Action/Recommendation Box (Content-fitted height; border-radius: 0) */
   .rec-box {
     display: flex;
     flex-direction: column;
@@ -640,8 +677,8 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    margin-bottom: 8px;
-    font-size: 14px;
+    margin-bottom: 7px;
+    font-size: 13.8px;
     font-weight: 700;
     color: var(--posco-navy);
   }
@@ -659,8 +696,8 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-size: 12.8px;
+    gap: 5.5px;
+    font-size: 12.2px;
     line-height: 1.4;
     color: var(--ink);
   }
@@ -680,11 +717,15 @@
 
   .rec-effect {
     margin-top: auto;
-    padding-top: 6px;
+    padding-top: 7px;
     border-top: 1px dashed var(--border-light);
-    font-size: 12.2px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--posco-navy);
+  }
+
+  .rec-bullets + .rec-effect {
+    margin-top: 9px;
   }
 
   /* =========================================================
@@ -2302,7 +2343,7 @@
           </div>
         </header>
 
-        <div class="slide-body" style="gap: 12px;">
+        <div class="slide-body" style="justify-content: space-between; gap: 10px;">
           <p class="open-headline tight" style="font-size: 18.5px; padding-bottom: 7px;">
             시범 도입 단계를 넘어 <span class="accent">핵심 영역 A · 실행 통제 B · 성과 검증 C</span> 중심의 현장 전환 가속
           </p>
@@ -2315,25 +2356,25 @@
                 <span class="table-unit">단위: % (각 기관 전망치)</span>
               </div>
               <svg width="100%" height="142" viewBox="0 0 500 142" role="img" aria-label="주요 전망 지표 가로 막대 예시">
-                <text x="0" y="19" font-size="12.2" font-weight="700" fill="#111111">핵심 보안·통제 투자 증가율</text>
-                <text x="206" y="19" text-anchor="end" font-size="10.6" fill="#555555">(기관 A)</text>
-                <rect x="214" y="7" width="180" height="17" fill="#145998"/>
-                <text x="401" y="20" font-size="12.5" font-weight="700" fill="#002060">45~50%</text>
+                <text x="0" y="19" font-size="11.6" font-weight="700" fill="#111111">핵심 보안·통제 투자 증가율</text>
+                <text x="220" y="19" text-anchor="end" font-size="10.2" fill="#555555">(기관 A)</text>
+                <rect x="228" y="7" width="170" height="17" fill="#145998"/>
+                <text x="405" y="20" font-size="12" font-weight="700" fill="#002060">45~50%</text>
 
-                <text x="0" y="54" font-size="12.2" font-weight="700" fill="#111111">주요 기업 인프라 증액 승인 비율</text>
-                <text x="206" y="54" text-anchor="end" font-size="10.6" fill="#555555">(기관 B)</text>
-                <rect x="214" y="42" width="166" height="17" fill="#2e75b6"/>
-                <text x="387" y="55" font-size="12.5" font-weight="700" fill="#002060">45%</text>
+                <text x="0" y="54" font-size="11.6" font-weight="700" fill="#111111">주요 기업 인프라 증액 승인 비율</text>
+                <text x="220" y="54" text-anchor="end" font-size="10.2" fill="#555555">(기관 B)</text>
+                <rect x="228" y="42" width="156" height="17" fill="#2e75b6"/>
+                <text x="391" y="55" font-size="12" font-weight="700" fill="#002060">45%</text>
 
-                <text x="0" y="89" font-size="12.2" font-weight="700" fill="#111111">성과 미흡 시범과제 중단 위험</text>
-                <text x="206" y="89" text-anchor="end" font-size="10.6" fill="#555555">(기관 C)</text>
-                <rect x="214" y="77" width="148" height="17" fill="#ed7d31"/>
-                <text x="369" y="90" font-size="12.5" font-weight="700" fill="#b45309">40% 이상</text>
+                <text x="0" y="89" font-size="11.6" font-weight="700" fill="#111111">성과 미흡 시범과제 중단 위험</text>
+                <text x="220" y="89" text-anchor="end" font-size="10.2" fill="#555555">(기관 C)</text>
+                <rect x="228" y="77" width="138" height="17" fill="#ed7d31"/>
+                <text x="373" y="90" font-size="12" font-weight="700" fill="#b45309">40% 이상</text>
 
-                <text x="0" y="124" font-size="12.2" font-weight="700" fill="#111111">신규 인프라 다변화 요구 비율</text>
-                <text x="206" y="124" text-anchor="end" font-size="10.6" fill="#555555">(기관 D)</text>
-                <rect x="214" y="112" width="92" height="17" fill="#5a9bd4"/>
-                <text x="313" y="125" font-size="12.5" font-weight="700" fill="#002060">25%</text>
+                <text x="0" y="124" font-size="11.6" font-weight="700" fill="#111111">신규 인프라 다변화 요구 비율</text>
+                <text x="220" y="124" text-anchor="end" font-size="10.2" fill="#555555">(기관 D)</text>
+                <rect x="228" y="112" width="88" height="17" fill="#5a9bd4"/>
+                <text x="323" y="125" font-size="12" font-weight="700" fill="#002060">25%</text>
               </svg>
             </div>
 

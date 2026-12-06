@@ -19,9 +19,10 @@
 
 ### 밀도·줄 수·채움률·정렬 기준
 - 실사례 본문 슬라이드 중앙값은 **약 680~850자/장**(1~2쪽 단독 브리프는 **650~950자/장**), 상세 첨부 표 슬라이드는 **1,100~1,300자/장**이다.
-- **채움률과 여백의 균형 (20~30% 호흡 여백, 40% 초과 공백 금지)**:
-  - 일반 본문 슬라이드는 **12~16줄 내외**, 본문 가용 높이(`602px`)의 **78~90%를 채우는 밀도**를 목표로 한다.
+- **채움률과 맑은 고딕 기준 세로 안전 여유 (78~88% 채움, 24px+ 여유)**:
+  - 일반 본문 슬라이드는 **12~16줄 내외**, 본문 가용 높이(`602px`)의 **78~88%를 채우는 밀도**를 목표로 하되, **Windows `맑은 고딕` 렌더링 시에도 최하단 박스(`.rec-box` 등)가 잘리지 않도록 최소 24px의 세로 안전 여유**를 둔다.
   - “약 30% 여백”은 요소 간 간격·좌우 마진·행간을 합산한 전체 호흡 여백을 뜻한다. 내용이 지나치게 적어 **화면의 40% 이상이 텅 비거나, 본문 하단과 바닥글 사이에 거대한 공백(`margin-top: auto` 남용 등)이 생기면 실패**로 본다.
+  - 3열 `.rec-box`(폭 약 300px) 안의 1줄 불릿은 **맑은 고딕 기준 공백 포함 24~26자 이내**로 작성해 Windows에서 의도치 않은 2줄 넘침을 방지한다.
 - **임의 수동 `<br>` 금지**: 컬럼 폭의 75%도 채우지 않은 상태에서 문장 중간에 임의로 `<br>`을 넣어 오른쪽 30~40%를 비우는 행위를 금지한다. 가로 폭의 **85~95%**를 자연스럽게 채운 뒤, 끝 1~2어절만 살짝 넘칠 때 자간 축소(`.tight`/`.tight-md`)로 1줄 마감한다.
 - **행과 열 정렬은 생명선**: 모든 제목·불릿·표·도형·그래프의 상·하·좌·우·중앙 기준선을 CSS Grid/Flex 트랙으로 픽셀 단위까지 정확히 맞추고 간격이 들쑥날쑥하지 않게 유지한다.
 
@@ -97,7 +98,7 @@
 
 ### D. 도형 직각 원칙 및 실선/점선 의미 구분
 - **테두리(`border`)가 있는 모든 박스·패널·카드·표·컨테이너는 반드시 `border-radius: 0`(직각)**으로 처리한다. (과거 2020년 교안의 라운딩 사각형 팁보다 현재 사용자 직각 규칙을 우선한다.)
-- **직각 박스의 세련된 표준 스타일(`.rec-box`)**: 굵고 어두운 검은 테두리 대신 **`1px solid #C5D6E8` 연한 외곽선 + 상단 `2.5px solid #2E75B6` 포인트선 + 연파랑 면 `#F5F9FD`**(또는 흰 배경 + 상단 연파랑 제목 띠)을 사용해 여백을 정돈하면서도 포스코 보고서 특유의 깔끔함과 무게중심을 동시에 살린다.
+- **직각 박스의 세련된 표준 스타일(`.rec-box`) 및 콘텐츠 맞춤 높이**: 굵고 어두운 검은 테두리 대신 **`1px solid #C5D6E8` 연한 외곽선 + 상단 `2.5px solid #2E75B6` 포인트선 + 연파랑 면 `#F5F9FD`**(또는 흰 배경 + 상단 연파랑 제목 띠)을 사용한다. **박스 래퍼(`.rec-wrap`)에 `flex: 1`을 걸어 박스 높이를 슬라이드 바닥까지 강제로 늘리지 않는다** — 박스 높이는 내부 콘텐츠의 자연 높이에 맞추고(같은 행 형제 박스끼리만 `align-items: stretch`로 통일), 마지막 불릿과 하단 `→ 기대효과` 사이에 16px을 넘는 어색한 빈 공간이 남지 않게 한다. 슬라이드의 남는 세로 여유는 박스 안쪽이 아니라 **상·중·하 섹션 간 간격(`.slide-body` `justify-content: space-between`)이나 표 행 패딩**으로 고르게 배분한다.
 - `border-radius: 50%`는 테두리가 없는 소형 원형 배지(번호 `1`~`4`, 상태 `新`/`改`, 신호등 점)에만 허용한다.
 - **실선 vs 점선의 의미 구분**:
   - **실선 (`solid`)**: 실행, 실체, 확정된 직접 연결.
@@ -116,12 +117,40 @@
 - **중립 면·선**: 연회색 `#F2F2F2`, 표 행 구분선 `#DCDFE4`, 박스 외곽선 `#C8CFD8`, 표 하단 마감선 `#595959`, 표지 목차선 `#B2B2B2`
 - **소형 상태 배지**: `新` `#ED7D31`, `改` `#70AD47`, 신호등 `#00B050` / `#E6A800` / `#D93025`
 
-### 서체·줄바꿈 및 7단계 크기 스케일 (`1040×720`)
+### 서체·크로스OS 맑은 고딕 메트릭 동기화 및 7단계 크기 스케일 (`1040×720`)
+
+포스코 사내 PC(Windows)의 기본 서체인 **맑은 고딕(`Malgun Gothic`)**은 macOS 기본 `Apple SD Gothic Neo`보다 **가로 글자 폭이 약 13% 넓고 행 높이(`ascent + descent`)가 크다**. 맥에서 `Apple SD Gothic Neo` 기준으로 딱 맞게 맞춘 문장은 윈도우 PC에서 열면 줄바꿈이 늘어나 최하단 박스 내용이 잘릴 수 있다. 이를 방지하기 위해 **[assets/template.html](../assets/template.html)의 `@font-face` 메트릭 동기화 폴백을 반드시 유지**한다.
+
 ```css
-font-family: 'Malgun Gothic', '맑은 고딕', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+/* Windows 또는 Mac 로컬에 맑은 고딕(malgun.ttf/malgunbd.ttf)이 설치된 경우 네이티브 맑은 고딕 최우선 사용.
+   미설치 Mac/Linux에서는 Apple SD Gothic Neo / Noto Sans CJK에 맑은 고딕 메트릭(size-adjust: 113%)을 적용해
+   Windows와 동일한 가로 폭·줄바꿈·높이로 렌더링 및 화면 검수 */
+@font-face {
+  font-family: 'Malgun Gothic Metric Fallback';
+  src: local('AppleSDGothicNeo-Regular'), local('Apple SD Gothic Neo Regular'),
+       local('NotoSansCJKkr-Regular'), local('Noto Sans CJK KR Regular');
+  font-weight: 400;
+  size-adjust: 113%;
+  ascent-override: 100%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Malgun Gothic Metric Fallback';
+  src: local('AppleSDGothicNeo-Bold'), local('Apple SD Gothic Neo Bold'),
+       local('NotoSansCJKkr-Bold'), local('Noto Sans CJK KR Bold');
+  font-weight: 700;
+  size-adjust: 113%;
+  ascent-override: 100%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+font-family: 'Malgun Gothic', '맑은 고딕', 'Malgun Gothic Metric Fallback', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 word-break: keep-all;
 overflow-wrap: break-word;
 ```
+- **참고 (Mac에서 진짜 맑은 고딕 사용 시)**: `맑은 고딕`은 Microsoft Windows 전용 폰트이므로 공식 CDN이나 공개 저장소 동봉이 불가하다. Mac에서 네이티브 맑은 고딕으로 열람·검수하려면 보유 중인 Windows PC의 `C:\Windows\Fonts\malgun.ttf`, `malgunbd.ttf`를 Mac의 `~/Library/Fonts/`에 복사하면 위 `font-family` 최우선 규칙으로 즉시 적용된다. 미설치 Mac에서도 `Malgun Gothic Metric Fallback`이 자동 작동해 줄바꿈·잘림을 사전에 잡아낸다.
 - **T1 표지 대제목**: `48–52px` Bold `#1A355E`
 - **T2 상단 배너 대제목**: `27–29px` Bold `#FFFFFF` (1줄 고정)
 - **T3 오픈 핵심 헤드라인** (표지 생략 1~2쪽·추진배경 상단, 배경 박스 없이 텍스트 + 하단 1px 수평선): `20–22px` Bold `#145998` (또는 `#002060`)
