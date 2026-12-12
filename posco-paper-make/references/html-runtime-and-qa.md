@@ -8,8 +8,9 @@
 
 [assets/template.html](../assets/template.html)에 기본 구현되어 있으며, 보고서 생성 시 아래 기능을 유지한다.
 
-1. **고정 A4 가로 캔버스 스케일링 (`1040 × 720`)**:
-   - 슬라이드 보기 모드(기본)에서는 `.stage`가 뷰포트 중앙에 배치되고, JS가 `Math.min((vw - padX) / 1040, (vh - padY) / 720)`로 `--deck-scale`을 실시간 계산해 어떤 해상도에서도 레이아웃이 깨지지 않게 비율 유지 스케일링한다.
+1. **고정 A4 가로 캔버스 스케일링 (`1040 × 720`) 및 모바일 중앙 정렬**:
+   - 슬라이드 보기 모드(기본)에서 `.deck`은 플렉스 축소(`flex-shrink`) 영향을 받지 않도록 `position: absolute; top: calc(50% - 21px); left: 50%; transform: translate(-50%, -50%) scale(var(--deck-scale));`으로 배치하고, JS가 `Math.min((vw - padX) / 1040, (vh - padY) / 720)`로 `--deck-scale`을 실시간 계산해 모바일·데스크톱 어떤 해상도에서도 우측 치우침·잘림 없이 정중앙에 스케일링한다.
+   - 하단 `.toolbar .tb-counter`에는 `white-space: nowrap; flex-shrink: 0;`과 모바일(`max-width: 520px`) 컴팩트 패딩을 적용해 `9 / 9` 카운터가 세로로 줄바꿈되지 않게 유지한다.
 2. **슬라이드 보기 ↔ 연속 보기(Paper Mode) 전환**:
    - `V` 키 또는 하단 툴바의 `연속보기` 버튼으로 `body.mode-paper` 전환을 지원한다.
 3. **키보드·마우스·터치 탐색**:
