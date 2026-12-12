@@ -521,14 +521,15 @@
      ========================================================= */
   .open-headline {
     margin: 0;
-    padding: 2px 0 8px;
+    padding: 8px 0 13px;
     text-align: center;
-    font-size: 20px;
+    font-size: 26.5px;
     font-weight: 700;
-    line-height: 1.32;
+    line-height: 1.28;
     letter-spacing: -0.025em;
     color: var(--blue-deep);
     border-bottom: 1px solid var(--border-light);
+    white-space: nowrap;
     flex-shrink: 0;
   }
 
@@ -2543,6 +2544,27 @@
     document.documentElement.style.setProperty('--paper-scale', String(Math.max(0.25, paperScale)));
   }
 
+  function fitHeadline(el) {
+    if (!el || !el.clientWidth) return;
+    const maxPx = 26.5; // 20pt max
+    const minPx = 19.5;
+    const spacings = ['-0.025em', '-0.04em', '-0.055em', '-0.06em'];
+    el.style.fontSize = maxPx + 'px';
+    for (const sp of spacings) {
+      el.style.letterSpacing = sp;
+      if (el.scrollWidth <= el.clientWidth + 1) return;
+    }
+    el.style.letterSpacing = '-0.05em';
+    for (let px = maxPx - 0.5; px >= minPx; px -= 0.5) {
+      el.style.fontSize = px + 'px';
+      if (el.scrollWidth <= el.clientWidth + 1) return;
+    }
+  }
+
+  function fitVisibleHeadlines() {
+    document.querySelectorAll('.open-headline').forEach(fitHeadline);
+  }
+
   function showSlide(idx, updateHash = true) {
     const next = Math.max(0, Math.min(total - 1, idx));
     if (slides[current] && slides[current].dataset.kind === 'main' && slides[next].dataset.kind === 'appendix') {
@@ -2554,6 +2576,7 @@
     if (updateHash) {
       history.replaceState(null, '', `#slide-${current + 1}`);
     }
+    fitHeadline(slides[current]?.querySelector('.open-headline'));
     if (document.body.classList.contains('mode-paper')) {
       slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -2565,6 +2588,7 @@
     btnMode.textContent = isPaper ? '슬라이드' : '연속보기';
     computeScale();
     if (isPaper) {
+      fitVisibleHeadlines();
       slides[current].scrollIntoView({ behavior: 'instant', block: 'start' });
     }
   }
@@ -2698,7 +2722,11 @@
     if (m) showSlide(parseInt(m[1], 10) - 1, false);
   }
   window.addEventListener('hashchange', applyHash);
-  window.addEventListener('resize', computeScale);
+  window.addEventListener('resize', () => { computeScale(); fitVisibleHeadlines(); });
+  window.addEventListener('beforeprint', fitVisibleHeadlines);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitVisibleHeadlines);
+  }
 
   // Init
   buildOverview();
@@ -2708,6 +2736,7 @@
   } else {
     showSlide(0, false);
   }
+  fitVisibleHeadlines();
 })();
 </script>
 </body>
